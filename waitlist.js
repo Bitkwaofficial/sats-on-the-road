@@ -79,7 +79,7 @@
       var url = "https://satsontheroad.africa/join";
       var x = document.getElementById("wlShareX");
       var wa = document.getElementById("wlShareWa");
-      if (x) x.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(msg) + "&url=" + encodeURIComponent(url);
+      if (x) x.href = "https://twitter.com/intent/tweet?via=satsontheroad&text=" + encodeURIComponent(msg) + "&url=" + encodeURIComponent(url);
       if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(msg + " " + url);
       doneBox.scrollIntoView({ behavior: "smooth", block: "center" });
     }

@@ -10,14 +10,16 @@ test('public pages link to the official SOTR profiles and inbox', () => {
   const urls = profiles.map(p => p.url);
   assert.equal(email, 'sotrglobal@gmail.com');
   assert.deepEqual(urls, [
-    'https://x.com/SatsOnTheRoad',
-    'https://www.facebook.com/SatsOnTheRoad/',
-    'https://www.youtube.com/@SatsOnTheRoad',
+    'https://x.com/satsontheroad',
+    'https://www.facebook.com/satsontheroad/',
+    'https://www.youtube.com/@satsontheroad',
     'https://www.linkedin.com/company/satsontheroad/'
   ]);
+  assert(profiles.every(p => p.label === '@satsontheroad'));
   for (const file of [...pages.map(p => p.out), 'wall.html']) {
     const html = read(file);
-    assert.doesNotMatch(html, /instagram\.com|tiktok\.com|@bitkwa\.org|x\.com\/bitkwaofficial|\{\{[A-Z_]+\}\}/i, file);
+    assert(html.includes('name="twitter:site" content="@satsontheroad"'), file);
+    assert.doesNotMatch(html, /instagram\.com|tiktok\.com|bitkwa|bitcoin kwara|blink\.sv|bc1qlv474|sotr-qr|audiomack|\{\{[A-Z_]+\}\}/i, file);
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
     assert.equal(footer.split("An Initiative of The Vantage54").length, 2, file);
     assert(footer.includes(`href="mailto:${email}"`), file);
@@ -32,9 +34,26 @@ test('public pages link to the official SOTR profiles and inbox', () => {
 
 test('direct contact channels and bilingual form fallbacks use the project inbox', () => {
   const channels = read('contact.html').match(/<ul class="channels">[\s\S]*?<\/ul>/)[0];
+  assert.equal(channels.match(/>@satsontheroad</g).length, profiles.length);
   for (const profile of profiles) assert(channels.includes(`href="${profile.url}"`));
   assert(channels.includes(`href="mailto:${email}"`));
   for (const file of ['app.js', 'nigeria.js']) {
     assert.equal(read(file).split(email).length - 1, 2, file);
   }
+});
+
+test('contact, city visits and wall fallback use the same Formspree form', () => {
+  const endpoint = 'https://formspree.io/f/xjgqdokd';
+  for (const file of ['contact.html', 'countries/nigeria.html', 'wall.html', 'nigeria.js', 'api/wall/submit.js']) {
+    assert.deepEqual(read(file).match(/https:\/\/formspree\.io\/f\/[a-z0-9]+/gi), [endpoint], file);
+  }
+});
+
+test('share links credit the project and the fundraiser has a direct contact option', () => {
+  for (const file of ['share.js', 'waitlist.js']) assert(read(file).includes('via=satsontheroad&'), file);
+  const fuel = read('fuel.html');
+  assert(fuel.includes('https://geyser.fund/project/satsontheroadafrica'));
+  assert(fuel.includes('mailto:' + email + '?subject=SOTR%20sponsorship'));
+  assert.doesNotMatch(fuel, /data-copy=|sotr-qr/);
+  assert.doesNotMatch(read('i18n.js'), /bitkwa|bitcoin kwara|audiomack/i);
 });

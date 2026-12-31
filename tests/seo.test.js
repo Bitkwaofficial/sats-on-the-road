@@ -36,7 +36,7 @@ test('CSS and scripts use compressed immutable assets and page-specific loading'
 });
 test('hero uses a smaller image and image dimensions prevent layout shifts',()=>{
   const html=read('index.html');
-  assert.match(html,/src="\/assets\/optimized\/sotr-car\.[a-f0-9]{12}\.webp"/);
+  assert.match(html,/src="\/assets\/optimized\/p10\.[a-f0-9]{12}\.webp"/);
   assert(html.includes('fetchpriority="high"'));
   for(const p of pages) for(const m of read(p.out).matchAll(/<img\b[^>]*src="[^"]+"[^>]*>/g)){
     assert(/width="\d+"/.test(m[0])&&/height="\d+"/.test(m[0]),p.id+' image dimensions');

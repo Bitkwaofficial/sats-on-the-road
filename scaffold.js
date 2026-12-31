@@ -29,7 +29,6 @@ write("_head-original.html", grab(/<head>[\s\S]*?<\/head>/, "head"));
 write("partials/ticker.html",   grab(/<div class="pxticker"[\s\S]*?\n<\/div>/, "ticker"));
 write("partials/header.html",   grab(/<header class="nav"[\s\S]*?<\/header>/, "header"));
 write("partials/footer.html",   grab(/<footer class="foot"[\s\S]*?<\/footer>/, "footer"));
-write("partials/soundbar.html", grab(/<aside class="soundbar"[\s\S]*?<\/aside>/, "soundbar"));
 write("partials/scripts.html",  grab(/<script src="i18n\.js"[\s\S]*?<\/script>\n(?=<\/body>)/, "scripts"));
 
 // SECTIONS: every <section id="..."> ... </section>

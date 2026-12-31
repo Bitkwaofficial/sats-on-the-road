@@ -217,7 +217,6 @@
     "open-source village.": "village open-source.",
     "No single sponsor, no single chain-of-command. A web of local builders, grant programs and orange-pilled humans keeping the wheels turning.":
       "Pas de sponsor unique, pas de hiérarchie unique. Un réseau de bâtisseurs locaux, de programmes de financement et de passionnés du Bitcoin qui font tourner les roues.",
-    "Bitcoin Kwara community": "Communauté Bitcoin Kwara",
     "Pan-African conference": "Conférence panafricaine",
     "Education & media": "Éducation & médias",
     "Self-custody education": "Éducation à l'auto-conservation",
@@ -229,7 +228,7 @@
     "Community": "Communauté",
     "Lightning payments": "Paiements Lightning",
     "Nonprofit": "Association",
-    "See all 14 partners": "Voir les 14 partenaires",
+    "See all 12 partners": "Voir les 12 partenaires",
     "…and 240+ local merchants, mechanics, hostel owners and fellow travellers we've shared chai, fuel and a sats invoice with along the way.":
       "…et plus de 240 commerçants, mécaniciens, gérants d'auberge et compagnons de route avec qui nous avons partagé du thé, du carburant et une facture en sats en chemin.",
     // CTA
@@ -238,8 +237,7 @@
     "5,200 km to go.": "5 200 km à parcourir.",
     "Diesel, ferries, border papers, and a lot of wallet stickers. Every sat you send pays for the next merchant we orange-pill.":
       "Du diesel, des ferries, des papiers de douane et beaucoup d'autocollants de portefeuille. Chaque sat que vous envoyez finance le prochain commerçant que nous convertissons au Bitcoin.",
-    "Scan to send sats · bitkwa@blink.sv": "Scannez pour envoyer des sats · bitkwa@blink.sv",
-    "Copy": "Copier",
+    "Contact us about sponsorship": "Contactez-nous pour un partenariat",
     "Sats converter": "Convertisseur de sats",
     "Your money": "Votre argent",
     "Download image ↓": "Télécharger l'image ↓",
@@ -293,8 +291,8 @@
     "The people powering the trip, and how to sponsor the next leg.":
       "Ceux qui soutiennent le périple, et comment parrainer la prochaine étape.",
     "Fuel the truck": "Financez le camion",
-    "Power the next leg over Lightning or on-chain, or turn your money into sats.":
-      "Financez la prochaine étape en Lightning ou on-chain, ou convertissez votre argent en sats.",
+    "Support the next stop and convert your local currency to sats.":
+      "Soutenez la prochaine étape et convertissez votre monnaie locale en sats.",
     "Keep it moving": "Gardons le cap",
     "Every sat is a kilometre closer.": "Chaque sat, c'est un kilomètre de plus.",
     "Fuel, data, wallets and merchant kits for the next town on the route.":
@@ -357,9 +355,6 @@
     "The people powering the trip.": "Ceux qui soutiennent le périple.",
     "Power the next leg.": "Financez la prochaine étape.",
     "Bring the truck to your city.": "Faites venir le camion dans votre ville.",
-    // Soundbar
-    "Play the soundtrack": "Écouter la bande-son",
-    "♪ Soundtrack:": "♪ Bande-son :",
   };
 
   // Sentences split across inline tags: translate whole innerHTML.
@@ -379,15 +374,13 @@
     { sel: '.wall-form input[name="name"]', attr: "placeholder", en: "Your name", fr: "Votre nom" },
     { sel: '.wall-form input[name="place"]', attr: "placeholder", en: "City, country (optional)", fr: "Ville, pays (facultatif)" },
     { sel: ".wall-form textarea", attr: "placeholder", en: "Leave a message of support…", fr: "Laissez un message de soutien…" },
-    { sel: '.copy[data-copy="bitkwa@blink.sv"]', attr: "aria-label", en: "Copy Lightning address", fr: "Copier l'adresse Lightning" },
-    { sel: '.copy[data-copy^="bc1"]', attr: "aria-label", en: "Copy on-chain address", fr: "Copier l'adresse on-chain" },
     { sel: ".lightbox__close", attr: "aria-label", en: "Close", fr: "Fermer" },
     { sel: ".lightbox__nav--prev", attr: "aria-label", en: "Previous", fr: "Précédent" },
     { sel: ".lightbox__nav--next", attr: "aria-label", en: "Next", fr: "Suivant" },
     { sel: "#toTop", attr: "aria-label", en: "Back to top", fr: "Retour en haut" },
     { sel: "#navBrand", attr: "aria-label", en: "Sats On The Road home", fr: "Sats On The Road, accueil" },
     { sel: "#navToggle", attr: "aria-label", en: "Open menu", fr: "Ouvrir le menu" },
-    { sel: ".see-all[data-fold='partners']", attr: "data-more", en: "See all 14 partners", fr: "Voir les 14 partenaires" },
+    { sel: ".see-all[data-fold='partners']", attr: "data-more", en: "See all 12 partners", fr: "Voir les 12 partenaires" },
     { sel: ".see-all[data-fold='partners']", attr: "data-less", en: "Show fewer", fr: "Voir moins" },
   ];
 

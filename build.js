@@ -22,7 +22,6 @@ const HEADER = partial("header");
 const FOOTER = partial("footer");
 const SOCIAL_FOOTER = partial("social-footer").replace("{{FOOTER_PROFILES}}", profileLinks(true));
 const CONTACT_PROFILES = profileLinks(false);
-const SOUNDBAR = partial("soundbar");
 const CONSENT = partial("consent");
 const SCRIPTS = partial("scripts");
 const imageManifest = JSON.parse(read(path.join(SRC, "image-manifest.json")));
@@ -128,7 +127,7 @@ function jsonld(p, url) {
       name: "Sats On The Road",
       url: ORIGIN + "/",
       logo: ORIGIN + "/assets/favicon-512.png",
-      image: ORIGIN + "/assets/og-image.jpg",
+      image: ORIGIN + "/assets/gallery/p10.jpg",
       description: "A grassroots Bitcoin education and financial-inclusion road trip across Africa.",
       slogan: "Driving Bitcoin across the African continent.",
       foundingLocation: "Africa",
@@ -151,7 +150,7 @@ function jsonld(p, url) {
       description: p.desc.en,
       isPartOf: { "@id": ORIGIN + "/#website" },
       inLanguage: "en",
-      primaryImageOfPage: ORIGIN + "/assets/og-image.jpg",
+      primaryImageOfPage: ORIGIN + "/assets/gallery/p10.jpg",
       ...(p.path !== "/" ? { breadcrumb: { "@id": url + "#breadcrumb" } } : {}),
     },
   ];
@@ -202,7 +201,6 @@ function buildPage(p) {
     .replace("{{HEADER}}", assembled[0])
     .replace("{{BODY}}", assembled[1])
     .replace("{{FOOTER}}", assembled[2])
-    .replace("{{SOUNDBAR}}", SOUNDBAR)
     .replace("{{CONSENT}}", CONSENT)
     .replace("{{SCRIPTS}}", [SCRIPTS, ...(p.scripts || []).map((s) => `<script defer src="${s}"></script>`)].join("\n"));
 

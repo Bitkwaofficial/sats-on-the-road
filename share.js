@@ -20,7 +20,7 @@
 
   function updateLinks() {
     const t = shareText();
-    xLink.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(t) + "&url=" + encodeURIComponent(URL_);
+    xLink.href = "https://twitter.com/intent/tweet?via=satsontheroad&text=" + encodeURIComponent(t) + "&url=" + encodeURIComponent(URL_);
     waLink.href = "https://wa.me/?text=" + encodeURIComponent(t + " " + URL_);
   }
   updateLinks();

@@ -72,68 +72,7 @@ if ("IntersectionObserver" in window && numEls.length) {
   numEls.forEach((el) => io2.observe(el));
 }
 
-// 3) Decorative QR noise: scatter little squares so the QR feels alive
-(function decorQR() {
-  const g = document.getElementById("qrnoise");
-  if (!g) return;
-  const cells = [];
-  // 21x21 grid, skip the three finder zones
-  const finders = [
-    [0, 0],
-    [13, 0],
-    [0, 13],
-  ];
-  function inFinder(x, y) {
-    return finders.some(([fx, fy]) => x >= fx && x < fx + 8 && y >= fy && y < fy + 8);
-  }
-  // Deterministic-ish pattern (mulberry32)
-  let s = 0x9e3779b9;
-  function rnd() {
-    s |= 0;
-    s = (s + 0x6d2b79f5) | 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  }
-  for (let y = 0; y < 21; y++) {
-    for (let x = 0; x < 21; x++) {
-      if (inFinder(x, y)) continue;
-      if (rnd() > 0.55) {
-        const px = 4 + x * 4.2;
-        const py = 4 + y * 4.2;
-        cells.push(`<rect x="${px.toFixed(2)}" y="${py.toFixed(2)}" width="3.4" height="3.4"/>`);
-      }
-    }
-  }
-  g.innerHTML = cells.join("");
-})();
-
-// 4) Copy buttons
-document.querySelectorAll(".copy").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const text = btn.dataset.copy || "";
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch (e) {
-      // fallback
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); } catch (_) {}
-      ta.remove();
-    }
-    const original = btn.textContent;
-    btn.textContent = "Copied ✓";
-    btn.classList.add("copied");
-    setTimeout(() => {
-      btn.textContent = original;
-      btn.classList.remove("copied");
-    }, 1500);
-  });
-});
-
-// 5) Gallery lightbox
+// 3) Gallery lightbox
 (function galleryLightbox() {
   const lb = document.getElementById("lightbox");
   if (!lb) return;
@@ -175,7 +114,7 @@ document.querySelectorAll(".copy").forEach((btn) => {
   });
 })();
 
-// 6) Contact form → Formspree (async, stays on page)
+// 4) Contact form → Formspree (async, stays on page)
 (function contactForm() {
   const form = document.getElementById("contactForm");
   if (!form) return;
@@ -223,42 +162,6 @@ document.querySelectorAll(".copy").forEach((btn) => {
       note.classList.add("contact__note--err");
     }
   });
-})();
-
-/* Floating soundtrack player: expand / minimise, remembers the visitor's choice.
-   Note: browsers block audio autoplay, and Audiomack's embed is cross-origin,
-   so the visitor starts playback with the play button inside the player. */
-(function soundbar() {
-  const bar = document.getElementById("soundbar");
-  if (!bar) return;
-  const pill = document.getElementById("soundbarPill");
-  const min = document.getElementById("soundbarMin");
-  const frame = bar.querySelector(".soundbar__frame");
-  const KEY = "sotr-soundbar";
-
-  // Facade: the Audiomack iframe (heavy third-party embed) only loads the first
-  // time the player is opened, so it never costs anything on initial page load.
-  function loadFrame() {
-    if (frame && !frame.getAttribute("src") && frame.dataset.src) {
-      frame.setAttribute("src", frame.dataset.src);
-    }
-  }
-
-  try {
-    const saved = localStorage.getItem(KEY);
-    bar.dataset.state = saved === "open" ? "open" : "min"; // default collapsed
-  } catch (e) { bar.dataset.state = "min"; }
-  if (bar.dataset.state === "open") loadFrame(); // returning user who left it open
-
-  function setState(state) {
-    bar.dataset.state = state;
-    pill.setAttribute("aria-expanded", state === "open" ? "true" : "false");
-    if (state === "open") loadFrame();
-    try { localStorage.setItem(KEY, state); } catch (e) {}
-  }
-
-  pill.addEventListener("click", () => setState("open"));
-  min.addEventListener("click", () => setState("min"));
 })();
 
 /* Mobile navigation: hamburger toggle for the section links */
