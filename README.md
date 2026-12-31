@@ -31,6 +31,10 @@ Generated pages reference those immutable files; commit them with each build.
 Fundraising scripts are loaded only on `/fuel`. Source files remain editable.
 
 Run `npm run optimize:images` after changing original images, then rebuild.
+The website logo, browser icons and Apple touch icon come from the same
+black-square artwork in `src/profile-logo.png`. Keep the original gold Africa
+map, road and Bitcoin coin free of lettering. For future icon replacements,
+update the cache version in the icon links and structured logo URL.
 This writes smaller WebP derivatives to `assets/optimized/` and dimensions to
 `src/image-manifest.json`; originals, QR codes and social-preview images are
 preserved. Commit the manifest and derivatives. Do not edit a hashed file in place.

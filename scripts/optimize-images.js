@@ -7,6 +7,7 @@ const root=path.join(__dirname,'..');
 const output=path.join(root,'assets','optimized');
 fs.mkdirSync(output,{recursive:true});
 async function main(){
+  await require('./build-brand')();
   const manifest={};
   let originalBytes=0,optimizedBytes=0;
   async function walk(directory){

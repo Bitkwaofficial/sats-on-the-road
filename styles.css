@@ -373,9 +373,8 @@ em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 40
 .hero__photo-badge {
   position: absolute; left: 16px; top: 16px;
   width: 76px; height: 76px;
-  background: var(--paper); border-radius: 14px;
+  background: var(--ink);
   display: grid; place-items: center;
-  padding: 8px;
   box-shadow: 0 8px 18px -8px rgba(0,0,0,.4);
   transform: rotate(-4deg);
 }
@@ -1476,7 +1475,7 @@ section[id] { scroll-margin-top: 108px; }
 
 /* Dark card, orange labels, white inputs (per brief mockups); bg matches the SOTR logo plate */
 .join__form { background: #101820; color: var(--paper); border: 1px solid rgba(246,239,227,.08); border-radius: var(--r); padding: 32px; display: flex; flex-direction: column; gap: 18px; }
-.join__form-logo { display: block; width: 210px; max-width: 62%; height: auto; margin: -6px auto 6px; }
+.join__form-logo { display: block; width: 112px; max-width: 62%; height: auto; margin: -6px auto 6px; }
 .join__form .field label { color: var(--orange); font-size: 15px; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
 .join__form .field input,
 .join__form .field select {
