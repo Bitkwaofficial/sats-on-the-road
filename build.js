@@ -16,14 +16,37 @@ const section = (n) => read(path.join(SRC, "sections", n + ".html")).trim();
 
 const base = read(path.join(SRC, "base.html"));
 const cfg = JSON.parse(read(path.join(SRC, "pages.json")));
+const { email, profiles } = require("./src/contact.json");
 const TICKER = partial("ticker");
 const HEADER = partial("header");
 const FOOTER = partial("footer");
+const SOCIAL_FOOTER = partial("social-footer").replace("{{FOOTER_PROFILES}}", profileLinks(true));
+const CONTACT_PROFILES = profileLinks(false);
 const SOUNDBAR = partial("soundbar");
 const CONSENT = partial("consent");
 const SCRIPTS = partial("scripts");
 const imageManifest = JSON.parse(read(path.join(SRC, "image-manifest.json")));
 let assetMap = {};
+
+// Use the same destinations for the contact cards, footer and organization metadata.
+function profileLinks(inFooter) {
+  return profiles.map(({ name, label, url, icon }) => {
+    const mark = `<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="${icon}"/></svg>`;
+    const content = inFooter ? `${mark}${esc(name)}` :
+      `<span class="channel__ico">${mark}</span>
+            <span class="channel__body">
+              <span class="channel__label">${esc(name)}</span>
+              <span class="channel__val">${esc(label)}</span>
+            </span>`;
+    return `<li${inFooter ? "" : ' class="channel channel--social"'}><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${content}</a></li>`;
+  }).join("\n        ");
+}
+
+function renderContact(html) {
+  return html.replace("{{SOCIAL_FOOTER}}", SOCIAL_FOOTER)
+    .replace("{{CONTACT_PROFILES}}", CONTACT_PROFILES)
+    .replaceAll("{{EMAIL}}", esc(email));
+}
 
 function optimizeResources(html) {
   html = html.replace(/<img\b[^>]*>/g, (tag) => {
@@ -109,8 +132,8 @@ function jsonld(p, url) {
       description: "A grassroots Bitcoin education and financial-inclusion road trip across Africa.",
       slogan: "Driving Bitcoin across the African continent.",
       foundingLocation: "Africa",
-      email: "info@bitkwa.org",
-      sameAs: ["https://x.com/bitkwaofficial", "https://instagram.com/bitkwaofficial", "https://audiomack.com/bitkwamusic"],
+      email,
+      sameAs: profiles.map(profile => profile.url),
     },
     {
       "@type": "WebSite",
@@ -188,7 +211,7 @@ function buildPage(p) {
     out = out.replace(/(src|href)="([^"{}]+)"/gi, (match, attr, value) =>
       value.startsWith('/') || value.startsWith('#') || value.includes(':') ? match : `${attr}="/${value}"`);
   }
-  out = optimizeResources(out);
+  out = optimizeResources(renderContact(out));
   fs.mkdirSync(path.dirname(path.join(ROOT, p.out)), { recursive: true });
   fs.writeFileSync(path.join(ROOT, p.out), out, "utf8");
   console.log("built " + p.out + "  (" + p.path + ")  " + out.length + " bytes");
@@ -201,7 +224,7 @@ const built = cfg.pages.map(buildPage);
 // The Wall keeps its standalone layout while sharing compressed resources.
 const wall = read(path.join(SRC, "pages", "wall-standalone.html"))
   .replace(/<script src=/g, '<script defer src=');
-fs.writeFileSync(path.join(ROOT, "wall.html"), optimizeResources(wall));
+fs.writeFileSync(path.join(ROOT, "wall.html"), optimizeResources(renderContact(wall)));
 
 // sitemap.xml (all pages + /wall)
 const urls = built.filter((b) => b.sitemap).map((b) => (b.path === "/" ? "/" : b.path)).concat(["/wall"]);

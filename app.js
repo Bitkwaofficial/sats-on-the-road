@@ -217,8 +217,8 @@ document.querySelectorAll(".copy").forEach((btn) => {
       btn.textContent = defBtn();
       btn.disabled = false;
       note.textContent = S(
-        "Something went wrong. Email us at info@bitkwa.org.",
-        "Une erreur est survenue. Écrivez-nous à info@bitkwa.org."
+        "Something went wrong. Email us at sotrglobal@gmail.com.",
+        "Une erreur est survenue. Écrivez-nous à sotrglobal@gmail.com."
       );
       note.classList.add("contact__note--err");
     }

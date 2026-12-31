@@ -68,11 +68,14 @@ Hosted on Vercel (preset *Other*, no build command, the HTML is pre-built and
 committed). Every push to `main` redeploys. Custom domain:
 **satsontheroad.africa** (apex; `www` 308-redirects to the apex).
 
-## Contact form
+## Contact and social profiles
 
-Submits via AJAX to Formspree (`app.js`). To change the destination inbox, update
-the form `action` endpoint in the contact section and the fallback email in
-`app.js`.
+The contact cards, footer links and organization metadata use `src/contact.json`.
+Keep “An Initiative of The Vantage54” in the shared website footer.
+Keep the fallback messages in `app.js` and `nigeria.js` in sync with the public email.
+The contact form, Nigeria city requests and Wall of Support fallback share
+Formspree form `xjgqdokd`. Manage delivery in its Email workflow using a
+verified linked email. Changing the public email alone does not reroute submissions.
 
 ## License
 

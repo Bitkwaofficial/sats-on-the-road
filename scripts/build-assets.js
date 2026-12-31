@@ -23,7 +23,7 @@ module.exports=async function buildAssets(root){
   const keep=new Set(Object.values(map).map(url=>path.basename(url)));
   for(const name of fs.readdirSync(folder)){
     const target=path.resolve(folder,name);
-    if(path.dirname(target)===path.resolve(folder) && /^[a-z-]+\.[a-f0-9]{12}\.(js|css)$/.test(name) && !keep.has(name)) fs.unlinkSync(target);
+    if(path.dirname(target)===path.resolve(folder) && /^[a-z0-9-]+\.[a-f0-9]{12}\.(js|css)$/.test(name) && !keep.has(name)) fs.unlinkSync(target);
   }
   return map;
 };
