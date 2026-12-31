@@ -1,42 +1,36 @@
-<main class="country-page nigeria-visual">
-  <section class="ng-intro">
-    <nav class="page-hero__crumb" aria-label="Breadcrumb"><a href="/">Africa</a> / <span>Nigeria</span></nav>
-    <div class="ng-intro__row"><div><p class="country-label"><span class="country-flag" aria-hidden="true"></span> Sats On The Road Nigeria</p><h1>Six zones.<br><em>One movement.</em></h1><p>Bitcoin workshops for communities and local shops across Nigeria.</p><a class="btn btn--primary" href="#request-visit">Bring us to your city →</a></div>
-      <div class="ng-numbers" aria-label="Nigeria coverage"><div><strong>6</strong><span>Geopolitical zones</span></div><div><strong>36</strong><span>States</span></div><div><strong>+1</strong><span>Federal Capital Territory</span></div></div>
+<main class="ng-country">
+  <section class="ng-hero">
+    <div class="ng-copy">
+      <div class="ng-label">Country focus / Nigeria</div>
+      <h1>Six zones.<br><em>Your city next?</em></h1>
+      <p>Invite the team to run a practical Bitcoin workshop in your market, school or community.</p>
+      <div class="ng-metrics">
+        <div><strong>6</strong>Zones</div><div><strong>36</strong>States</div><div><strong>+1</strong>Federal capital</div>
+      </div>
+      <img src="assets/gallery/p13.jpg" alt="Outreach team by the project vehicle" fetchpriority="high" decoding="async">
+    </div>
+    <div class="ng-panel" id="zones">
+      <h2 id="zoneTitle">Choose your zone</h2>
+      <div class="ng-choices" role="group" aria-labelledby="zoneTitle">
+          <button type="button" data-zone="nw" aria-pressed="false" aria-controls="zoneDetail">North West</button>
+          <button type="button" data-zone="ne" aria-pressed="false" aria-controls="zoneDetail">North East</button>
+          <button type="button" data-zone="nc" aria-pressed="false" aria-controls="zoneDetail">North Central</button>
+          <button type="button" data-zone="sw" aria-pressed="true" aria-controls="zoneDetail">South West</button>
+          <button type="button" data-zone="se" aria-pressed="false" aria-controls="zoneDetail">South East</button>
+          <button type="button" data-zone="ss" aria-pressed="false" aria-controls="zoneDetail">South South</button>
+      </div>
+      <div id="zoneDetail" aria-live="polite">
+        <small><span>Proposed hub</span> · <span id="zoneHub">Lagos</span></small>
+        <h3 id="zoneName">South West</h3>
+        <div id="zoneStates"></div>
+      </div>
+      <p>Hubs are proposed. Dates are confirmed with local hosts.</p>
+      <a class="btn btn--primary" href="#request-visit" id="requestSelectedZone">Request a city visit →</a>
     </div>
   </section>
-  <section class="ng-explorer" id="zones" aria-labelledby="zonesTitle">
-    <div class="ng-section-heading"><div><p class="country-label">Explore Nigeria</p><h2 id="zonesTitle">Find your <em>zone.</em></h2></div><p>Tap a zone. See its states. Request a visit.</p></div>
-    <div class="ng-explorer__grid">
-      <div class="ng-map-wrap"><div class="ng-map" role="group" aria-label="Six geopolitical zones">
-        <svg class="ng-map__roads" viewBox="0 0 600 530" aria-hidden="true"><path d="M160 100 430 100 300 260 115 390 380 390 275 490"/><circle cx="300" cy="260" r="15"/></svg>
-        <button type="button" class="ng-zone ng-zone--nw" style="--zone-color:#a86a31" data-zone="nw" aria-pressed="false" aria-controls="zoneDetail"><span>NW</span><strong>North West</strong><small>7 <span>states</span></small></button>
-<button type="button" class="ng-zone ng-zone--ne" style="--zone-color:#567c94" data-zone="ne" aria-pressed="false" aria-controls="zoneDetail"><span>NE</span><strong>North East</strong><small>6 <span>states</span></small></button>
-<button type="button" class="ng-zone ng-zone--nc" style="--zone-color:#6a6893" data-zone="nc" aria-pressed="false" aria-controls="zoneDetail"><span>NC</span><strong>North Central</strong><small>6 <span>states</span> + FCT</small></button>
-<button type="button" class="ng-zone ng-zone--sw" style="--zone-color:#008751" data-zone="sw" aria-pressed="true" aria-controls="zoneDetail"><span>SW</span><strong>South West</strong><small>6 <span>states</span></small></button>
-<button type="button" class="ng-zone ng-zone--se" style="--zone-color:#b05052" data-zone="se" aria-pressed="false" aria-controls="zoneDetail"><span>SE</span><strong>South East</strong><small>5 <span>states</span></small></button>
-<button type="button" class="ng-zone ng-zone--ss" style="--zone-color:#248583" data-zone="ss" aria-pressed="false" aria-controls="zoneDetail"><span>SS</span><strong>South South</strong><small>6 <span>states</span></small></button>
-      </div><p class="ng-map-caption">Zone diagram · not to scale</p></div>
-      <aside class="ng-zone-detail" id="zoneDetail" aria-live="polite" aria-atomic="true">
-        <span class="ng-tag">Country focus</span><h3 id="zoneName">South West</h3>
-        <div class="ng-zone-detail__numbers"><div><strong id="zoneCount">6</strong><span>States / FCT</span></div><div><strong id="zoneHub">Lagos</strong><span>Proposed hub</span></div></div>
-        <div class="ng-state-chips" id="zoneStates"><span>Ekiti</span><span>Lagos</span><span>Ogun</span><span>Ondo</span><span>Osun</span><span>Oyo</span></div>
-        <p class="ng-status"><span aria-hidden="true">●</span> <span>Open for city requests</span></p>
-        <a href="#request-visit" class="btn btn--primary" id="requestSelectedZone">Request a city visit →</a><small>Hubs are proposed. Visit dates follow confirmation.</small>
-      </aside>
-    </div>
-    <noscript><p>The interactive explorer needs JavaScript. All states are available in the request form below.</p></noscript>
-  </section>
-  <section class="ng-activities" aria-label="What we bring">
-    <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 13h19l5 5 5-5h19v36H37l-5 5-5-5H8zM32 18v36M15 25h10M15 33h10M39 25h10M39 33h10"/></svg><h3>Learn.</h3><p>Wallets &amp; self-custody</p></div>
-    <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 27h44v28H10zM7 27l6-17h38l6 17M22 55V39h20v16M20 10l-3 17M32 10v17M44 10l3 17"/></svg><h3>Accept.</h3><p>Real merchant payments</p></div>
-    <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="17" r="7"/><circle cx="12" cy="27" r="5"/><circle cx="52" cy="27" r="5"/><path d="M20 51V39a12 12 0 0 1 24 0v12M3 51V42a9 9 0 0 1 17-4M61 51V42a9 9 0 0 0-17-4"/></svg><h3>Connect.</h3><p>Local people. Lasting communities.</p></div>
-  </section>
-  <section class="ng-request" id="request-visit" aria-labelledby="requestTitle">
-    <div class="ng-request__intro"><p class="country-label">Your city could be next</p><h2 id="requestTitle">Bring Sats On The Road<br><em>to Your City.</em></h2>
-      <svg class="ng-truck" viewBox="0 0 320 150" aria-hidden="true"><path class="ng-truck__road" d="M5 138h310"/><path class="ng-truck__body" d="M25 47h166v65H25zM191 66h47l41 29v17h-88z"/><path d="M206 76h29l25 19h-54z"/><circle cx="76" cy="116" r="19"/><circle cx="243" cy="116" r="19"/><circle cx="76" cy="116" r="6"/><circle cx="243" cy="116" r="6"/><text x="100" y="91">₿</text><path d="M6 64h10M1 80h15M7 96h9"/></svg>
-      <ol class="ng-steps"><li><b>01</b><span>Tell us about your city</span></li><li><b>02</b><span>Meet the local host team</span></li><li><b>03</b><span>Confirm a date together</span></li></ol><p class="ng-fine">Requests are invitations, not confirmed bookings.</p>
-    </div>
+  <section id="request-visit" aria-labelledby="requestTitle">
+    <div class="ng-label">Host a workshop</div>
+    <h2 id="requestTitle">Bring us to your city.</h2>
     <form id="cityVisitForm" class="ng-form" action="https://formspree.io/f/xjgqdokd" method="POST">
       <input type="hidden" name="_subject" value="Nigeria city visit request — Sats On The Road"><input type="hidden" name="country" value="Nigeria"><input type="hidden" name="zone" value=""><input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="ng-form__row"><div class="field"><label for="visitName">Your name *</label><input id="visitName" name="name" autocomplete="name" maxlength="100" required></div><div class="field"><label for="visitEmail">Email *</label><input id="visitEmail" type="email" name="email" autocomplete="email" maxlength="200" required></div></div>
@@ -47,5 +41,11 @@
       <div class="field"><label for="visitNotes">Your idea / preferred dates (optional)</label><textarea id="visitNotes" name="message" rows="3" maxlength="2000"></textarea></div>
       <p class="ng-fine">Your details go to the Sats On The Road team to coordinate your request. <a href="/privacy">Privacy Policy</a>.</p><button class="btn btn--primary" id="visitSubmit" type="submit">Request a city visit →</button><p id="visitStatus" role="status" aria-live="polite" tabindex="-1"></p><a class="ng-email" href="mailto:{{EMAIL}}"><span>Prefer email?</span> {{EMAIL}}</a>
     </form>
+    <dialog id="visitReview" aria-labelledby="reviewTitle">
+      <h2 id="reviewTitle">Review your details</h2>
+      <dl></dl>
+      <button type="button" class="btn btn--primary" id="confirmVisit">Send request →</button>
+      <button type="button" class="btn" id="editVisit">Edit details</button>
+    </dialog>
   </section>
 </main>
