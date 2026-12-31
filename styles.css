@@ -914,6 +914,22 @@ em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 40
   font-weight: 700;
 }
 .cta__lede { color: rgba(246,239,227,.7); font-size: 18px; max-width: 50ch; margin: 0 auto 32px; }
+.cta__inner { max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: center; }
+.cta__copy,.cta__qr { min-width: 0; }
+.cta__split { display: grid; gap: 12px; margin: 20px auto 0; max-width: 550px; text-align: left; }
+.cta__col { min-width: 0; background: #ffffff0d; border: 1px solid #ffffff26; padding: 12px 16px; border-radius: 14px; }
+.cta__col-eyebrow { color: #ffb34e; font-size: 15px; font-weight: 600; }
+.cta__addr { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.cta__addr code { font-size: 14px; overflow-wrap: anywhere; user-select: all; }
+.cta__addr button { flex: none; cursor: pointer; background: transparent; color: inherit; border: 1px solid #ffffff66; padding: 10px 14px; border-radius: 30px; }
+.cta__addr button:hover { background: #ffffff20; }
+.cta__qr { width: min(100%, 300px); margin: auto; }
+.cta__qr img { width: 100%; display: block; height: auto; background: white; padding: 10px; border-radius: 18px; }
+.qr__cap { margin-top: 14px; font-size: 15px; }
+@media (max-width: 900px) {
+  .cta__inner { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .cta__qr { width: min(100%, 258px); }
+}
 /* ───────── Sats converter ───────── */
 .converter {
   max-width: 720px; margin: 44px auto 0;
@@ -1270,9 +1286,16 @@ em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 40
   .foot__contact { padding: 0; justify-content: center; text-align: center; }
   .foot__social { justify-content: center; }
 }
-@media (max-width: 540px) {
-  .foot__social { display: grid; grid-template-columns: repeat(2, max-content); }
+.foot__social { gap: 6px; }
+.foot__social a, .channels .channel--social a {
+  width: 44px; height: 44px; min-height: 44px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
 }
+.foot__social a:hover, .channels .channel--social a:hover { background: #f7931a33; }
+.channels { display: flex; flex-wrap: wrap; }
+.channels .channel:not(.channel--social) { flex: 1 1 100%; min-width: 0; }
+.channels .channel--social { display: flex; }
+
 .foot__bottom {
   max-width: var(--measure);
   margin: 0 auto;

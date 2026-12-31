@@ -91,7 +91,7 @@
         status.textContent = S('Saved signup confirmed.','Inscription enregistrée et confirmée.');
       } else showDone(payload);
     } catch {
-      message.textContent = S('Signup not confirmed. Check your connection and try again or email info@bitkwa.org.','Inscription non confirmée. Réessayez ou écrivez à info@bitkwa.org.');
+      message.textContent = S('Signup not confirmed. Check your connection and try again or email sotrglobal@gmail.com.','Inscription non confirmée. Réessayez ou écrivez à sotrglobal@gmail.com.');
     } finally {
       clearTimeout(timer);
       retry.disabled = discard.disabled = submitBtn.disabled = false;

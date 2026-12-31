@@ -135,8 +135,8 @@ if ("IntersectionObserver" in window && numEls.length) {
       btn.textContent = defBtn();
       btn.disabled = false;
       note.textContent = S(
-        "Something went wrong. Email us at info@bitkwa.org.",
-        "Une erreur est survenue. Écrivez-nous à info@bitkwa.org."
+        "Something went wrong. Email us at sotrglobal@gmail.com.",
+        "Une erreur est survenue. Écrivez-nous à sotrglobal@gmail.com."
       );
       note.classList.add("contact__note--err");
     }
@@ -229,3 +229,20 @@ if ("IntersectionObserver" in window && numEls.length) {
     if (!menu.contains(event.relatedTarget)) menu.open = false;
   });
 })();
+
+document.querySelectorAll('.cta__addr [data-copy]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const french = document.documentElement.lang === 'fr';
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      button.textContent = french ? 'Copié' : 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(button.previousElementSibling);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      button.textContent = french ? 'Sélectionné' : 'Selected';
+    }
+    setTimeout(() => { button.textContent = french ? 'Copier' : 'Copy'; }, 2000);
+  });
+});

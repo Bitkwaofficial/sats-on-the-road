@@ -8,7 +8,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 test('public pages link to the official SOTR profiles and inbox', () => {
   const urls = profiles.map(p => p.url);
-  assert.equal(email, 'info@bitkwa.org');
+  assert.equal(email, 'sotrglobal@gmail.com');
   assert.deepEqual(urls, [
     'https://x.com/satsontheroad',
     'https://www.facebook.com/satsontheroad/',
@@ -19,10 +19,14 @@ test('public pages link to the official SOTR profiles and inbox', () => {
   for (const file of [...pages.map(p => p.out), 'wall.html']) {
     const html = read(file);
     assert(html.includes('name="twitter:site" content="@satsontheroad"'), file);
-    assert.doesNotMatch(html, /instagram\.com|tiktok\.com|bitcoin kwara|blink\.sv|bc1qlv474|sotr-qr|audiomack|\{\{[A-Z_]+\}\}/i, file);
+    assert.doesNotMatch(html, /instagram\.com|tiktok\.com|bitcoin kwara|audiomack|\{\{[A-Z_]+\}\}/i, file);
+    if (file !== 'fuel.html') assert.doesNotMatch(html, /blink\.sv|bc1qlv474|sotr-qr/);
+    for (const [, address] of html.matchAll(/mailto:([^"?]+)/g)) assert.equal(address,email);
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
     assert.equal(footer.split("An Initiative of The Vantage54").length, 2, file);
-    assert(footer.includes(`href="mailto:${file.includes("nigeria") ? "partnership@bitkwa.org" : email}"`), file);
+    assert(footer.includes(`href="mailto:${email}"`), file);
+    for (const p of profiles) assert(footer.includes('aria-label="'+p.name+'"'));
+    assert.doesNotMatch(footer, /<\/svg>[^<]+<\/a>/);
     for (const url of urls) assert(footer.includes(`href="${url}"`), file);
     if (file === 'wall.html') continue;
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -34,11 +38,11 @@ test('public pages link to the official SOTR profiles and inbox', () => {
 
 test('direct contact channels and bilingual form fallbacks use the project inbox', () => {
   const channels = read('contact.html').match(/<ul class="channels">[\s\S]*?<\/ul>/)[0];
-  assert.equal(channels.match(/>@satsontheroad</g).length, profiles.length);
+  assert.doesNotMatch(channels, />@satsontheroad</);
   for (const profile of profiles) assert(channels.includes(`href="${profile.url}"`));
   assert(channels.includes(`href="mailto:${email}"`));
-  for (const file of ['app.js', 'nigeria.js']) {
-    assert.equal(read(file).split(file === "nigeria.js" ? "partnership@bitkwa.org" : email).length - 1, 2, file);
+  for (const file of ['app.js', 'nigeria.js', 'waitlist.js']) {
+    assert.equal(read(file).split(email).length - 1, 2, file);
   }
 });
 
@@ -54,6 +58,8 @@ test('share links credit the project and the fundraiser has a direct contact opt
   const fuel = read('fuel.html');
   assert(fuel.includes('https://geyser.fund/project/satsontheroadafrica'));
   assert(fuel.includes('mailto:' + email + '?subject=SOTR%20sponsorship'));
-  assert.doesNotMatch(fuel, /data-copy=|sotr-qr/);
+  assert.match(fuel, /src="\/assets\/sotr-qr.jpg"/);
+  assert.match(fuel, /data-copy="bitkwa@blink.sv"/);
+  assert.match(fuel, /data-copy="bc1qlv474nsseuleds8n6j0vzv4re5y743hmyd2dar"/);
   assert.doesNotMatch(read('i18n.js'), /bitcoin kwara|audiomack/i);
 });

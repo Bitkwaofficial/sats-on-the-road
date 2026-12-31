@@ -29,15 +29,10 @@ let assetMap = {};
 
 // Use the same destinations for the contact cards, footer and organization metadata.
 function profileLinks(inFooter) {
-  return profiles.map(({ name, label, url, icon }) => {
+  return profiles.map(({ name, url, icon }) => {
     const mark = `<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="${icon}"/></svg>`;
-    const content = inFooter ? `${mark}${esc(name)}` :
-      `<span class="channel__ico">${mark}</span>
-            <span class="channel__body">
-              <span class="channel__label">${esc(name)}</span>
-              <span class="channel__val">${esc(label)}</span>
-            </span>`;
-    return `<li${inFooter ? "" : ' class="channel channel--social"'}><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${content}</a></li>`;
+    const content = mark;
+    return `<li${inFooter ? "" : ' class="channel channel--social"'}><a aria-label="${esc(name)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${content}</a></li>`;
   }).join("\n        ");
 }
 
@@ -214,7 +209,6 @@ function buildPage(p) {
       value.startsWith('/') || value.startsWith('#') || value.includes(':') ? match : `${attr}="/${value}"`);
   }
   out = optimizeResources(renderContact(out));
-  if (p.id === "nigeria") out = out.replaceAll("mailto:" + email, "mailto:partnership@bitkwa.org").replaceAll(">" + email + "<", ">partnership@bitkwa.org<");
   fs.mkdirSync(path.dirname(path.join(ROOT, p.out)), { recursive: true });
   fs.writeFileSync(path.join(ROOT, p.out), out, "utf8");
   console.log("built " + p.out + "  (" + p.path + ")  " + out.length + " bytes");
