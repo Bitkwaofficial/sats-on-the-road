@@ -187,6 +187,9 @@ function buildPage(p) {
   const assembled = [header, body, FOOTER].map(applyLinkRewrites);
 
   let out = base
+    .replace("<head>", p.id === "home"
+      ? '<head>\n<meta name="google-site-verification" content="X_3hlpkbcKlyHCJHFA2ieXlEd4UqfKKbnG28svHZkBs" />'
+      : "<head>")
     .replace("{{PAGE_STYLES}}", p.id === "nigeria" ? '\n<link rel="stylesheet" href="/nigeria.css" />' : "")
     .replace("{{TITLE}}", esc(p.title.en))
     .replace("{{ROBOTS}}", p.sitemap === false ? "noindex, follow" : "index, follow, max-image-preview:large")
