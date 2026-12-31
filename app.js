@@ -246,3 +246,18 @@ document.querySelectorAll('.cta__addr [data-copy]').forEach(button => {
     setTimeout(() => { button.textContent = french ? 'Copier' : 'Copy'; }, 2000);
   });
 });
+
+const pilotControls = document.querySelector('.pilot-controls');
+if (pilotControls) {
+  const slides = [...document.querySelectorAll('.pilot-slide')];
+  let current = 0;
+  pilotControls.hidden = false;
+  pilotControls.querySelectorAll('button').forEach((button, index) => {
+    button.addEventListener('click', () => {
+      slides[current].hidden = true;
+      current = (current + (index ? 1 : -1) + slides.length) % slides.length;
+      slides[current].hidden = false;
+      pilotControls.querySelector('span').textContent = '0' + (current + 1) + ' / 0' + slides.length;
+    });
+  });
+}

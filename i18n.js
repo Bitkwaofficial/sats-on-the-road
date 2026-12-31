@@ -5,6 +5,32 @@
   // French for every phrase that differs from English. Keys are the English
   // text, normalised (single spaces, straight quotes, plain hyphens).
   const FR = {
+    "West Africa": "Afrique de l’Ouest",
+    "Pilot journey": "Voyage pilote",
+    "April 2026": "Avril 2026",
+    "Scan to send sats · bitkwa@blink.sv": "Scannez pour envoyer des sats · bitkwa@blink.sv",
+    "Lagos, Nigeria / Starting point": "Lagos, Nigéria / Départ",
+    "We teach people to use Bitcoin wallets and help shopkeepers take their first payment, one community at a time.": "Nous apprenons aux gens à utiliser un portefeuille Bitcoin et aidons les commerçants à accepter leur premier paiement, une communauté à la fois.",
+    "Bring us to your city": "Invitez-nous",
+    "Learn Bitcoin": "Découvrir Bitcoin",
+    "Cotonou, Benin / Market story": "Cotonou, Bénin / Au marché",
+    "Aïcha took her first Lightning payment for wax print, then showed three neighbours how to do it.": "Aïcha a reçu son premier paiement Lightning pour du wax, puis a montré à trois voisins comment faire.",
+    "Read the story": "Lire le récit",
+    "Try the lesson": "Voir la leçon",
+    "Two metres": "Deux mètres",
+    "of fabric.": "de tissu.",
+    "Lomé, Togo / Workshop": "Lomé, Togo / Atelier",
+    "With a projector strapped to the truck, the team helped 43 students set up wallets and receive their first sats.": "Avec un projecteur fixé au camion, l’équipe a aidé 43 élèves à créer un portefeuille et à recevoir leurs premiers sats.",
+    "Learn about sats": "Découvrir les sats",
+    "See the photos": "Voir les photos",
+    "43 students.": "43 élèves.",
+    "Two laptops.": "Deux ordinateurs.",
+    "Ouagadougou / Burkina Faso": "Ouagadougou / Burkina Faso",
+    "The pilot ended in Burkina Faso. The next leg starts in Ghana and heads west to Dakar, Senegal.": "Le voyage pilote s’est achevé au Burkina Faso. La prochaine étape commence au Ghana et se poursuit vers Dakar, au Sénégal.",
+    "Explore the route": "Voir le trajet",
+    "Fuel the truck": "Soutenir le camion",
+    "Three stops.": "Trois étapes.",
+    "Eight ahead.": "Huit à venir.",
     // Bitcoin lessons
     "Bitcoin for beginners": "Bitcoin pour débutants",
     "Learn about Bitcoin wallets and Lightning payments": "Découvrir les portefeuilles Bitcoin et les paiements Lightning",
@@ -405,6 +431,8 @@
 
   // Attributes (placeholders, aria-labels, data-*).
   const ATTR = [
+    { sel: ".pilot-controls button:first-of-type", attr: "aria-label", en: "Previous stop", fr: "Étape précédente" },
+    { sel: ".pilot-controls button:last-of-type", attr: "aria-label", en: "Next stop", fr: "Étape suivante" },
     { sel: "#cf-name", attr: "placeholder", en: "Your name", fr: "Votre nom" },
     { sel: "#cf-message", attr: "placeholder", en: "Tell us a little about it…", fr: "Dites-nous en un peu plus…" },
     { sel: "#fuelName", attr: "placeholder", en: "Your name (optional)", fr: "Votre nom (facultatif)" },

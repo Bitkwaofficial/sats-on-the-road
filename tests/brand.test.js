@@ -15,7 +15,7 @@ test('pages use the new icons and the same site logo for branding and organizati
     for (const size of sizes) assert(html.includes('/assets/favicon-' + size + '.png?v=rounded-map'), file);
     assert(html.includes('/assets/apple-touch-icon.png?v=rounded-map'), file);
     if (file === 'wall-admin.html') continue;
-    const count = file === 'wall.html' ? 1 : ['index.html', 'join.html'].includes(file) ? 3 : 2;
+    const count = file === 'wall.html' ? 1 : file === 'join.html' ? 3 : 2;
     assert.equal(html.split('src="' + logo + '"').length - 1, count, file);
     if (file !== 'wall.html') assert(html.includes('"logo": "https://satsontheroad.africa' + logo + '"'), file);
   }

@@ -58,7 +58,9 @@ test('share links credit the project and the fundraiser has a direct contact opt
   const fuel = read('fuel.html');
   assert(fuel.includes('https://geyser.fund/project/satsontheroadafrica'));
   assert(fuel.includes('mailto:' + email + '?subject=SOTR%20sponsorship'));
-  assert.match(fuel, /src="\/assets\/sotr-qr.jpg"/);
+  assert.match(fuel, /src="\/assets\/sotr-qr.jpg\?v=bitkwa1"/);
+  assert(fuel.indexOf("Contact us about sponsorship") < fuel.indexOf("cta__qr"));
+  assert(fuel.indexOf("cta__qr") < fuel.indexOf("cta__split"));
   assert.match(fuel, /data-copy="bitkwa@blink.sv"/);
   assert.match(fuel, /data-copy="bc1qlv474nsseuleds8n6j0vzv4re5y743hmyd2dar"/);
   assert.doesNotMatch(read('i18n.js'), /bitcoin kwara|audiomack/i);
