@@ -1,0 +1,1 @@
+!function(){try{var t="sotr-consent",e=document.getElementById("consent");if(!e)return;try{if("1"===localStorage.getItem(t))return}catch(t){}e.hidden=!1;var n=document.getElementById("consentOk");n&&n.addEventListener("click",function(){try{localStorage.setItem(t,"1")}catch(t){}e.hidden=!0})}catch(t){}}();

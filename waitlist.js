@@ -1,11 +1,9 @@
-// SOTR waitlist form (Stories/Join page). Posts signups to a Google Apps Script
-// Web App that appends them to a Google Sheet. Loaded only on /join.
+// SOTR waitlist form. The same-origin endpoint verifies the Google Apps Script
+// acknowledgement before this page shows a successful signup.
 (function waitlist() {
   var form = document.getElementById("waitlistForm");
   if (!form) return;
 
-  // ── Set this to your deployed Apps Script Web App URL (ends in /exec) ──
-  var WAITLIST_ENDPOINT = "https://script.google.com/macros/s/AKfycbyXAwhmXX9KF0Tqz972JmjLJSxTqgDwYVKW5RmAu8wfa355Fl8BfAE04z70hF9gtd9ocg/exec";
   var QUEUE_KEY = "sotr-waitlist-queue";
 
   var fr = function () { return document.documentElement.lang === "fr"; };
@@ -28,7 +26,7 @@
     roleBtns.forEach(function (b) {
       var on = b.dataset.role === role;
       b.classList.toggle("is-active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     merchantFields.forEach(function (f) { f.hidden = role !== "merchant"; });
   }
@@ -37,41 +35,76 @@
   });
   setRole("merchant");
 
-  function endpointReady() {
-    return WAITLIST_ENDPOINT && WAITLIST_ENDPOINT.indexOf("REPLACE_") === -1;
+  const status = document.getElementById('signupStatus');
+  const saved = document.getElementById('savedSignup');
+  const retry = document.createElement('button');
+  const discard = document.createElement('button');
+  const note = document.createElement('p');
+  saved.append(note, retry, discard);
+  retry.type = discard.type = 'button';
+  retry.textContent = S('Retry saved signup','Réessayer l’inscription');
+  discard.textContent = S('Remove from this device','Effacer de cet appareil');
+  let queue = [];
+  try {
+    const old = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+    if (Array.isArray(old)) queue = old;
+  } catch {}
+  function describe() {
+    saved.hidden = !queue.length;
+    note.textContent = S('Earlier signups on this device were not confirmed. Retry or remove the oldest entry. Remaining entries — ', 'Des inscriptions précédentes restent à confirmer. Réessayez ou effacez la plus ancienne. Nombre restant — ') + queue.length;
   }
-
-  function send(payload) {
-    return fetch(WAITLIST_ENDPOINT, {
-      method: "POST",
-      mode: "no-cors", // Apps Script sends no CORS headers; response is opaque (fine, we don't read it)
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload),
-    });
+  describe();
+  function removeFirst() {
+    const rest = queue.slice(1);
+    if (rest.length) localStorage.setItem(QUEUE_KEY,JSON.stringify(rest));
+    else localStorage.removeItem(QUEUE_KEY);
+    queue = rest;
+    describe();
   }
-
-  function queue(payload) {
+  discard.onclick = () => {
+    try { removeFirst(); } catch { note.textContent = S('Could not clear browser storage.','Impossible d’effacer le stockage local.'); }
+  };
+  async function submit(payload, legacy) {
+    if (submitBtn.disabled) return;
+    retry.disabled = discard.disabled = submitBtn.disabled = true;
+    const label = submitBtn.textContent;
+    submitBtn.textContent = S('Joining…','Envoi…');
+    const message = legacy ? note : status;
+    message.textContent = '';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 22000);
     try {
-      var q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
-      q.push(payload);
-      localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
-    } catch (e) {}
+      const result = await fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+      if (!result.ok || (await result.json()).ok !== true) {
+        if (result.status === 400) {
+          message.textContent = S('Check your name, location, phone number and email.','Vérifiez votre nom, lieu, téléphone et e-mail.');
+          return;
+        }
+        throw new Error();
+      }
+      if (legacy) {
+        try { removeFirst(); } catch {
+          note.textContent = S('Confirmed. Clear browser storage before retrying.','Inscription confirmée. Effacez le stockage local.');
+          retry.hidden = true;
+          return;
+        }
+        status.textContent = S('Saved signup confirmed.','Inscription enregistrée et confirmée.');
+      } else showDone(payload);
+    } catch {
+      message.textContent = S('Signup not confirmed. Check your connection and try again or email info@bitkwa.org.','Inscription non confirmée. Réessayez ou écrivez à info@bitkwa.org.');
+    } finally {
+      clearTimeout(timer);
+      retry.disabled = discard.disabled = submitBtn.disabled = false;
+      submitBtn.textContent = label;
+    }
   }
-  function flushQueue() {
-    if (!endpointReady()) return;
-    var q;
-    try { q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch (e) { return; }
-    if (!q.length) return;
-    localStorage.removeItem(QUEUE_KEY);
-    q.forEach(function (p) { send(p).catch(function () { queue(p); }); });
-  }
-  window.addEventListener("online", flushQueue);
-  flushQueue();
+  retry.onclick = () => submit(queue[0], true);
 
   function showDone(payload) {
     form.hidden = true;
     if (doneBox) {
       doneBox.hidden = false;
+      doneBox.focus();
       var msg = S(
         "I just joined the Sats On The Road waitlist. Bitcoin payments coming to Africa, join me:",
         "Je viens de rejoindre la liste d'attente Sats On The Road. Les paiements Bitcoin arrivent en Afrique, rejoignez-moi :"
@@ -88,8 +121,8 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    // Honeypot, silently succeed, store nothing.
-    if (form.website && form.website.value) { showDone({}); return; }
+    // Ignore automated submissions.
+    if (form.website && form.website.value) return;
 
     var role = roleInput.value;
     var required = [form.name, form.country, form.city, form.phone];
@@ -116,18 +149,6 @@
       website: "", // honeypot (empty for real users)
     };
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = S("Joining…", "Envoi…");
-
-    if (!endpointReady()) {
-      // Endpoint not configured yet: queue and confirm so nothing is lost.
-      queue(payload);
-      showDone(payload);
-      return;
-    }
-
-    send(payload)
-      .then(function () { showDone(payload); })
-      .catch(function () { queue(payload); showDone(payload); }); // offline: saved, retried later
+    submit(payload, false);
   });
 })();

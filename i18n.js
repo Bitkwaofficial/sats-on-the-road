@@ -141,8 +141,9 @@
     "Africa · 2026": "Afrique · 2026",
     // Hero
     "Currently in motion · Nigeria → Ghana": "En route · Nigéria → Ghana",
-    "Putting non-custodial wallets, offline payment rails and orange-pilled merchants on the map, village by village, market by market, kilometre by kilometre.":
-      "Des portefeuilles auto-hébergés, des paiements hors-ligne et des commerçants convertis au Bitcoin, mis sur la carte, village par village, marché par marché, kilomètre par kilomètre.",
+
+    "We teach people to set up a Bitcoin wallet and help local shops accept their first payment.": "Nous aidons les habitants à créer un portefeuille Bitcoin et les commerces à accepter leur premier paiement.",
+
     "Fuel the next leg": "Financer la prochaine étape",
     "Follow the route": "Suivre le trajet",
     "Kilometres driven": "Kilomètres parcourus",
@@ -233,8 +234,12 @@
       "…et plus de 240 commerçants, mécaniciens, gérants d'auberge et compagnons de route avec qui nous avons partagé du thé, du carburant et une facture en sats en chemin.",
     // CTA
     "07 / Keep us moving": "07 / Aidez-nous à avancer",
-    "Three more countries.": "Trois pays de plus.",
-    "5,200 km to go.": "5 200 km à parcourir.",
+    "Pilot Phase 1.0 complete · Phase 1A: 8 countries in 2027": "Phase pilote terminée · Phase 1A : 8 pays en 2027",
+    "View the route": "Voir le parcours",
+    "Help cover fuel, ferries and border fees for Ghana, Côte d’Ivoire, Liberia, Sierra Leone, Guinea, Guinea-Bissau, The Gambia and Senegal.": "Aidez à financer le carburant, les ferries et les frais de frontière au Ghana, en Côte d’Ivoire, au Liberia, en Sierra Leone, en Guinée, en Guinée-Bissau, en Gambie et au Sénégal.",
+    "Full planned route · 14,820 km": "Parcours total prévu · 14 820 km",
+    "Phase 1A · 2027": "Phase 1A · 2027",
+    "Eight countries ahead.": "Huit pays à parcourir.",
     "Diesel, ferries, border papers, and a lot of wallet stickers. Every sat you send pays for the next merchant we orange-pill.":
       "Du diesel, des ferries, des papiers de douane et beaucoup d'autocollants de portefeuille. Chaque sat que vous envoyez finance le prochain commerçant que nous convertissons au Bitcoin.",
     "Contact us about sponsorship": "Contactez-nous pour un partenariat",
@@ -378,7 +383,7 @@
     { sel: ".lightbox__nav--prev", attr: "aria-label", en: "Previous", fr: "Précédent" },
     { sel: ".lightbox__nav--next", attr: "aria-label", en: "Next", fr: "Suivant" },
     { sel: "#toTop", attr: "aria-label", en: "Back to top", fr: "Retour en haut" },
-    { sel: "#navBrand", attr: "aria-label", en: "Sats On The Road home", fr: "Sats On The Road, accueil" },
+
     { sel: "#navToggle", attr: "aria-label", en: "Open menu", fr: "Ouvrir le menu" },
     { sel: ".see-all[data-fold='partners']", attr: "data-more", en: "See all 12 partners", fr: "Voir les 12 partenaires" },
     { sel: ".see-all[data-fold='partners']", attr: "data-less", en: "Show fewer", fr: "Voir moins" },
@@ -451,7 +456,7 @@
     document.documentElement.lang = toFr ? "fr" : "en";
     if (document.documentElement.getAttribute("data-i18n-meta") === "off") return;
     // Per-page meta is injected as window.SOTR_META by the build; fall back to META.
-    const M = (typeof window !== "undefined" && window.SOTR_META) || META;
+    const M = JSON.parse(document.getElementById("pageMeta")?.textContent || "null") || META;
     document.title = toFr ? M.title.fr : M.title.en;
     const d = document.querySelector('meta[name="description"]');
     if (d) d.setAttribute("content", toFr ? M.desc.fr : M.desc.en);
@@ -467,7 +472,7 @@
     const btn = document.getElementById("langToggle");
     if (btn) {
       btn.textContent = toFr ? "EN" : "FR";
-      btn.setAttribute("aria-label", toFr ? "Passer en anglais" : "Switch to French");
+      btn.setAttribute("aria-label", toFr ? "EN — Passer en anglais" : "FR — Switch to French");
     }
   }
 

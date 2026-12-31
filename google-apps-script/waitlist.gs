@@ -12,8 +12,8 @@
  *        - Execute as: Me
  *        - Who has access: Anyone
  *      Authorize when prompted (it's your own script writing to your own sheet).
- *   4. Copy the Web app URL (ends in /exec) and paste it into waitlist.js
- *      (WAITLIST_ENDPOINT). Rebuild + deploy the site.
+ *   4. Copy the Web app URL (ends in /exec) and paste it into api/waitlist.js
+ *      (endpoint). Rebuild + deploy the site.
  *
  * To update the script later, redeploy the SAME deployment (Manage deployments
  * → edit → new version) so the /exec URL stays the same.

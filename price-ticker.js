@@ -73,6 +73,13 @@
   }
 
   async function refresh() {
+    if (document.hidden) return;
+    try {
+      if (Date.now() - Number(localStorage.getItem(LS + '-updated')) < 60000) {
+        const cached = JSON.parse(localStorage.getItem(LS));
+        if (cached) { build(cached); return; }
+      }
+    } catch {}
     const [usd, rates] = await Promise.all([btcUsd(), usdRates()]);
     if (usd == null || rates == null) {
       try {
@@ -89,6 +96,7 @@
     build(prices);
     try {
       localStorage.setItem(LS, JSON.stringify(prices));
+      localStorage.setItem(LS + '-updated', Date.now());
     } catch (e) {}
   }
 
@@ -98,5 +106,6 @@
     if (c) build(c);
   } catch (e) {}
   refresh();
+  document.addEventListener('visibilitychange', refresh);
   setInterval(refresh, 60000);
 })();

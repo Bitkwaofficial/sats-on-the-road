@@ -7,7 +7,7 @@ const {transform}=require('lightningcss');
 module.exports=async function buildAssets(root){
   const folder=path.join(root,'assets','compiled');
   fs.mkdirSync(folder,{recursive:true});
-  const files=['styles.css','nigeria.css','i18n.js','app.js','price-ticker.js','converter.js','share.js','geyser.js','waitlist.js','wall-stories.js','wall.js','nigeria.js'];
+  const files=['wall-consent.js','styles.css','nigeria.css','i18n.js','app.js','price-ticker.js','converter.js','share.js','geyser.js','waitlist.js','wall-stories.js','wall.js','nigeria.js'];
   const map={};
   for(const file of files){
     const source=fs.readFileSync(path.join(root,file));

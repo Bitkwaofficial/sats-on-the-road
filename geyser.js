@@ -34,6 +34,9 @@
           funders.textContent =
             fmt(d.funders) + " " + label(d.funders === 1 ? "supporter" : "supporters");
       }
+      const updated = document.createElement("small");
+      updated.textContent = (isFr() ? "Consulté à " : "Checked at ") + new Date().toLocaleTimeString();
+      block.append(updated);
       block.hidden = false;
     }
     document.querySelectorAll("[data-geyser-cta]").forEach((a) => {

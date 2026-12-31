@@ -5,12 +5,13 @@
       <h2 class="join__title">Get on the list.</h2>
       <p class="join__lede">Be first when Bitcoin payments go live in your city. Merchants and users, sign up in 20 seconds and we'll reach out before launch.</p>
 
-      <div class="join__roles" role="tablist" aria-label="I am a">
-        <button type="button" class="join__role is-active" data-role="merchant" role="tab" aria-selected="true">I'm a Merchant</button>
-        <button type="button" class="join__role" data-role="user" role="tab" aria-selected="false">I'm a User</button>
+      <div class="join__roles" role="group" aria-label="I am a">
+        <button type="button" class="join__role is-active" data-role="merchant" aria-pressed="true">I'm a Merchant</button>
+        <button type="button" class="join__role" data-role="user" aria-pressed="false">I'm a User</button>
       </div>
 
-      <form id="waitlistForm" class="join__form" novalidate>
+      <div id="savedSignup" hidden></div>
+      <form id="waitlistForm" class="join__form" method="post" action="/api/waitlist">
         <img class="join__form-logo" src="assets/sotr-logo.png" alt="Sats On The Road Africa" />
         <!-- honeypot: hidden from humans, bots fill it -->
         <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -117,7 +118,7 @@
 
         <div class="field">
           <label for="wl-phone">WhatsApp / phone</label>
-          <input type="tel" id="wl-phone" name="phone" placeholder="+234 801 234 5678" required />
+          <input type="tel" id="wl-phone" minlength="6" maxlength="40" autocomplete="tel" name="phone" placeholder="+234 801 234 5678" required />
         </div>
 
         <div class="field">
@@ -127,9 +128,9 @@
 
         <button type="submit" class="btn btn--primary join__submit">Join the waitlist →</button>
         <p class="join__note">No spam, we'll only reach out about SOTR going live near you.</p>
-      </form>
+      <p id="signupStatus" role="alert"></p></form>
 
-      <div class="join__done" id="waitlistDone" hidden>
+      <div class="join__done" id="waitlistDone" tabindex="-1" hidden>
         
         <h3>You're on the list.</h3>
         <p>Thanks for joining Sats On The Road. We'll be in touch before launch in your city.</p>

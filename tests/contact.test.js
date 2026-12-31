@@ -8,7 +8,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 test('public pages link to the official SOTR profiles and inbox', () => {
   const urls = profiles.map(p => p.url);
-  assert.equal(email, 'sotrglobal@gmail.com');
+  assert.equal(email, 'info@bitkwa.org');
   assert.deepEqual(urls, [
     'https://x.com/satsontheroad',
     'https://www.facebook.com/satsontheroad/',
@@ -19,10 +19,10 @@ test('public pages link to the official SOTR profiles and inbox', () => {
   for (const file of [...pages.map(p => p.out), 'wall.html']) {
     const html = read(file);
     assert(html.includes('name="twitter:site" content="@satsontheroad"'), file);
-    assert.doesNotMatch(html, /instagram\.com|tiktok\.com|bitkwa|bitcoin kwara|blink\.sv|bc1qlv474|sotr-qr|audiomack|\{\{[A-Z_]+\}\}/i, file);
+    assert.doesNotMatch(html, /instagram\.com|tiktok\.com|bitcoin kwara|blink\.sv|bc1qlv474|sotr-qr|audiomack|\{\{[A-Z_]+\}\}/i, file);
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
     assert.equal(footer.split("An Initiative of The Vantage54").length, 2, file);
-    assert(footer.includes(`href="mailto:${email}"`), file);
+    assert(footer.includes(`href="mailto:${file.includes("nigeria") ? "partnership@bitkwa.org" : email}"`), file);
     for (const url of urls) assert(footer.includes(`href="${url}"`), file);
     if (file === 'wall.html') continue;
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -38,7 +38,7 @@ test('direct contact channels and bilingual form fallbacks use the project inbox
   for (const profile of profiles) assert(channels.includes(`href="${profile.url}"`));
   assert(channels.includes(`href="mailto:${email}"`));
   for (const file of ['app.js', 'nigeria.js']) {
-    assert.equal(read(file).split(email).length - 1, 2, file);
+    assert.equal(read(file).split(file === "nigeria.js" ? "partnership@bitkwa.org" : email).length - 1, 2, file);
   }
 });
 
@@ -55,5 +55,5 @@ test('share links credit the project and the fundraiser has a direct contact opt
   assert(fuel.includes('https://geyser.fund/project/satsontheroadafrica'));
   assert(fuel.includes('mailto:' + email + '?subject=SOTR%20sponsorship'));
   assert.doesNotMatch(fuel, /data-copy=|sotr-qr/);
-  assert.doesNotMatch(read('i18n.js'), /bitkwa|bitcoin kwara|audiomack/i);
+  assert.doesNotMatch(read('i18n.js'), /bitcoin kwara|audiomack/i);
 });

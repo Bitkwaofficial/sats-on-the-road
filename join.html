@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/compiled/styles.03cf3267fedc.css" />
+<link rel="stylesheet" href="/assets/compiled/styles.a63fce1d6553.css" />
 <link rel="icon" href="/assets/favicon-16.png?v=rounded-map" sizes="16x16" type="image/png" />
 <link rel="icon" href="/assets/favicon-32.png?v=rounded-map" sizes="32x32" type="image/png" />
 <link rel="icon" href="/assets/favicon-48.png?v=rounded-map" sizes="48x48" type="image/png" />
@@ -58,7 +58,7 @@
       "description": "A grassroots Bitcoin education and financial-inclusion road trip across Africa.",
       "slogan": "Driving Bitcoin across the African continent.",
       "foundingLocation": "Africa",
-      "email": "sotrglobal@gmail.com",
+      "email": "info@bitkwa.org",
       "sameAs": [
         "https://x.com/satsontheroad",
         "https://www.facebook.com/satsontheroad/",
@@ -112,7 +112,7 @@
   ]
 }
 </script>
-<script>window.SOTR_META = {"title":{"en":"Join the Waitlist, Sats On The Road","fr":"Rejoindre la liste d'attente, Sats On The Road"},"desc":{"en":"Merchants and users, join the Sats On The Road waitlist and be first when Bitcoin payments go live in your city across Africa.","fr":"Commerçants et utilisateurs, rejoignez la liste d'attente Sats On The Road et soyez les premiers quand les paiements Bitcoin arrivent dans votre ville."}};</script>
+<script id="pageMeta" type="application/json">{"title":{"en":"Join the Waitlist, Sats On The Road","fr":"Rejoindre la liste d'attente, Sats On The Road"},"desc":{"en":"Merchants and users, join the Sats On The Road waitlist and be first when Bitcoin payments go live in your city across Africa.","fr":"Commerçants et utilisateurs, rejoignez la liste d'attente Sats On The Road et soyez les premiers quand les paiements Bitcoin arrivent dans votre ville."}}</script>
 </head>
 <body data-page="join">
 
@@ -124,7 +124,7 @@
 </div>
 
 <header class="nav" data-screen-label="Nav">
-  <a href="/" class="nav__brand" id="navBrand" aria-label="Sats On The Road home">
+  <a href="/" class="nav__brand" id="navBrand">
     <img src="/assets/optimized/sotr-logo.b48e4992e8f9.webp" alt="" width="256" height="256" decoding="async" />
     <span class="nav__brand-text">
       <span class="nav__brand-line">Sats On The Road</span>
@@ -141,7 +141,7 @@
     <a href="/movement" data-nav="movement">The Movement</a>
     <a href="/contact" data-nav="contact">Contact</a>
     <a href="/join" data-nav="join" class="nav__join" aria-current="page" class="is-active">Join</a>
-    <button class="nav__lang" id="langToggle" type="button" aria-label="Switch to French">FR</button>
+    <button class="nav__lang" id="langToggle" type="button" aria-label="FR — Switch to French">FR</button>
   </nav>
   <a href="/fuel" class="nav__cta" data-nav="fuel">Fuel the truck →</a>
   <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
@@ -164,12 +164,13 @@
       <h2 class="join__title">Get on the list.</h2>
       <p class="join__lede">Be first when Bitcoin payments go live in your city. Merchants and users, sign up in 20 seconds and we'll reach out before launch.</p>
 
-      <div class="join__roles" role="tablist" aria-label="I am a">
-        <button type="button" class="join__role is-active" data-role="merchant" role="tab" aria-selected="true">I'm a Merchant</button>
-        <button type="button" class="join__role" data-role="user" role="tab" aria-selected="false">I'm a User</button>
+      <div class="join__roles" role="group" aria-label="I am a">
+        <button type="button" class="join__role is-active" data-role="merchant" aria-pressed="true">I'm a Merchant</button>
+        <button type="button" class="join__role" data-role="user" aria-pressed="false">I'm a User</button>
       </div>
 
-      <form id="waitlistForm" class="join__form" novalidate>
+      <div id="savedSignup" hidden></div>
+      <form id="waitlistForm" class="join__form" method="post" action="/api/waitlist">
         <img class="join__form-logo" src="/assets/optimized/sotr-logo.b48e4992e8f9.webp" alt="Sats On The Road Africa" width="256" height="256" decoding="async" />
         <!-- honeypot: hidden from humans, bots fill it -->
         <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -276,7 +277,7 @@
 
         <div class="field">
           <label for="wl-phone">WhatsApp / phone</label>
-          <input type="tel" id="wl-phone" name="phone" placeholder="+234 801 234 5678" required />
+          <input type="tel" id="wl-phone" minlength="6" maxlength="40" autocomplete="tel" name="phone" placeholder="+234 801 234 5678" required />
         </div>
 
         <div class="field">
@@ -286,9 +287,9 @@
 
         <button type="submit" class="btn btn--primary join__submit">Join the waitlist →</button>
         <p class="join__note">No spam, we'll only reach out about SOTR going live near you.</p>
-      </form>
+      <p id="signupStatus" role="alert"></p></form>
 
-      <div class="join__done" id="waitlistDone" hidden>
+      <div class="join__done" id="waitlistDone" tabindex="-1" hidden>
         
         <h3>You're on the list.</h3>
         <p>Thanks for joining Sats On The Road. We'll be in touch before launch in your city.</p>
@@ -334,7 +335,7 @@
   <div class="foot__contact">
     <div class="foot__identity">
       <div class="foot__initiative">An Initiative of The Vantage54</div>
-      <a class="foot__email" href="mailto:sotrglobal@gmail.com">sotrglobal@gmail.com</a>
+      <a class="foot__email" href="mailto:info@bitkwa.org">info@bitkwa.org</a>
     </div>
     <ul class="foot__social">
         <li><a href="https://x.com/satsontheroad" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.8l-5.3-6.9L5.1 22H2l8.1-9.3L1.5 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7 3.9H5L17.7 20Z"/></svg>X</a></li>
@@ -359,27 +360,12 @@
   basic features. No tracking or advertising cookies. <a href="/privacy">Privacy Policy</a>.</p>
   <button type="button" class="consent__btn" id="consentOk">Got it</button>
 </div>
-<script>
-(function () {
-  try {
-    var K = "sotr-consent";
-    var el = document.getElementById("consent");
-    if (!el) return;
-    try { if (localStorage.getItem(K) === "1") return; } catch (e) {}
-    el.hidden = false;
-    var ok = document.getElementById("consentOk");
-    if (ok) ok.addEventListener("click", function () {
-      try { localStorage.setItem(K, "1"); } catch (e) {}
-      el.hidden = true;
-    });
-  } catch (e) {}
-})();
-</script>
+<script defer src="/assets/compiled/wall-consent.216693ba1252.js"></script>
 
-<script defer src="/assets/compiled/i18n.3afdc867a9a0.js"></script>
-<script defer src="/assets/compiled/app.879db0a78dfd.js"></script>
-<script defer src="/assets/compiled/price-ticker.2ac066c81603.js"></script>
-<script defer src="/assets/compiled/waitlist.235a93d627ab.js"></script>
+<script defer src="/assets/compiled/i18n.773716381a51.js"></script>
+<script defer src="/assets/compiled/app.c534615e76d8.js"></script>
+<script defer src="/assets/compiled/price-ticker.fea8d03063c3.js"></script>
+<script defer src="/assets/compiled/waitlist.09b53be930ad.js"></script>
 <!-- Vercel Web Analytics (privacy-friendly, cookieless) -->
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

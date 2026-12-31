@@ -83,6 +83,7 @@ if ("IntersectionObserver" in window && numEls.length) {
   const btnPrev = lb.querySelector(".lightbox__nav--prev");
   const btnNext = lb.querySelector(".lightbox__nav--next");
   let idx = 0;
+  let opener;
 
   function show(i) {
     idx = (i + imgs.length) % imgs.length;
@@ -90,24 +91,43 @@ if ("IntersectionObserver" in window && numEls.length) {
     lbImg.alt = imgs[idx].alt || "";
   }
   function open(i) {
+    opener = document.activeElement;
     show(i);
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
+    lb.setAttribute("role","dialog");
+    lb.setAttribute("aria-modal","true");
+    btnClose.focus();
     document.body.style.overflow = "hidden";
   }
   function close() {
     lb.classList.remove("open");
+    opener?.focus();
     lb.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
 
-  imgs.forEach((im, i) => im.addEventListener("click", () => open(i)));
+  imgs.forEach((im, i) => {
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'gallery-trigger';
+    trigger.setAttribute('aria-label', im.alt || 'Photo ' + (i+1));
+    im.replaceWith(trigger);
+    trigger.append(im);
+    trigger.onclick = () => open(i);
+  });
   btnClose.addEventListener("click", close);
   btnPrev.addEventListener("click", (e) => { e.stopPropagation(); show(idx - 1); });
   btnNext.addEventListener("click", (e) => { e.stopPropagation(); show(idx + 1); });
   lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
   document.addEventListener("keydown", (e) => {
     if (!lb.classList.contains("open")) return;
+    if (e.key === 'Tab') {
+      const buttons = [...lb.querySelectorAll('button')];
+      const active = buttons.indexOf(document.activeElement);
+      e.preventDefault();
+      buttons[(active + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
+    }
     if (e.key === "Escape") close();
     else if (e.key === "ArrowLeft") show(idx - 1);
     else if (e.key === "ArrowRight") show(idx + 1);
@@ -134,6 +154,7 @@ if ("IntersectionObserver" in window && numEls.length) {
 
     try {
       const res = await fetch(form.action, {
+        signal: AbortSignal.timeout(18000),
         method: "POST",
         body: new FormData(form),
         headers: { Accept: "application/json" },
@@ -156,8 +177,8 @@ if ("IntersectionObserver" in window && numEls.length) {
       btn.textContent = defBtn();
       btn.disabled = false;
       note.textContent = S(
-        "Something went wrong. Email us at sotrglobal@gmail.com.",
-        "Une erreur est survenue. Écrivez-nous à sotrglobal@gmail.com."
+        "Something went wrong. Email us at info@bitkwa.org.",
+        "Une erreur est survenue. Écrivez-nous à info@bitkwa.org."
       );
       note.classList.add("contact__note--err");
     }

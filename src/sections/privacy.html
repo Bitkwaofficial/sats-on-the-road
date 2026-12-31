@@ -15,10 +15,11 @@
       <li><strong>Waitlist sign-ups.</strong> When you use the Join page we collect the details
       you enter: role (merchant or user), name, and where relevant business name, category,
       country, city, phone and email. These are stored in a private Google Sheet we control.</li>
+      <li><strong>Nigeria visit requests.</strong> We use your contact details, location, group size and venue information to coordinate a visit.</li>
       <li><strong>Contact messages.</strong> When you use the contact form we receive your name,
       email and message so we can reply.</li>
       <li><strong>Wall of Support.</strong> If you sign the wall, the name, location and message
-      you type are shown publicly on the page.</li>
+      you submit may appear publicly after moderation. When enabled, our moderation queue uses Redis storage and briefly counts submissions by IP address to limit spam.</li>
       <li><strong>Basic analytics.</strong> We use privacy-friendly, cookieless analytics that
       count page visits in aggregate. They do not track you across sites or build a profile,
       and no advertising cookies are set.</li>
@@ -27,15 +28,13 @@
     <h2>Cookies and local storage</h2>
     <p>We do not use advertising or cross-site tracking cookies. Our analytics are cookieless.
     Your browser's local storage is used only for small conveniences, such as remembering that
-    you dismissed the privacy notice, your language choice, and safely holding a waitlist entry
-    if your connection drops so it can be sent when you are back online. This data stays on your
-    device.</p>
+    you dismissed the privacy notice, your language, your currency and recent exchange rates. New waitlist entries are not saved in local storage. Older unconfirmed entries stay on this device until you remove them, successfully retry them on the Join page or clear site data.</p>
 
     <h2>Third parties we rely on</h2>
     <p>To run the site we use a small number of trusted services, each with its own privacy policy:
     Vercel (hosting and analytics), Google (the Sheet and script behind the waitlist), Formspree
-    (contact form delivery), Geyser (Bitcoin donations), and
-    CoinGecko (the live price ticker). We never sell your data, and we only share what a service
+    (contact, Nigeria requests and backup Wall delivery), Geyser (Bitcoin donations), and
+    CoinGecko, Coinbase, Binance, jsDelivr and Cloudflare Pages (price and currency data), and Google Fonts (typefaces). We never sell your data, and we only share what a service
     needs to do its job.</p>
 
     <h2>Data we collect on the road</h2>

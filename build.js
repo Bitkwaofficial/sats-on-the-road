@@ -210,6 +210,7 @@ function buildPage(p) {
       value.startsWith('/') || value.startsWith('#') || value.includes(':') ? match : `${attr}="/${value}"`);
   }
   out = optimizeResources(renderContact(out));
+  if (p.id === "nigeria") out = out.replaceAll("mailto:" + email, "mailto:partnership@bitkwa.org").replaceAll(">" + email + "<", ">partnership@bitkwa.org<");
   fs.mkdirSync(path.dirname(path.join(ROOT, p.out)), { recursive: true });
   fs.writeFileSync(path.join(ROOT, p.out), out, "utf8");
   console.log("built " + p.out + "  (" + p.path + ")  " + out.length + " bytes");
@@ -222,7 +223,10 @@ const built = cfg.pages.map(buildPage);
 // The Wall keeps its standalone layout while sharing compressed resources.
 const wall = read(path.join(SRC, "pages", "wall-standalone.html"))
   .replace(/<script src=/g, '<script defer src=');
-fs.writeFileSync(path.join(ROOT, "wall.html"), optimizeResources(renderContact(wall)));
+fs.writeFileSync(path.join(ROOT, "wall.html"), optimizeResources(renderContact(wall.replace("</head>", '<script type="application/ld+json">' + jsonld({
+  id:"wall", path:"/wall", title:{en:"Wall of Support | Sats On The Road"},
+  desc:{en:"Messages from merchants, learners and supporters along the Sats On The Road journey."}
+}, ORIGIN + "/wall") + '</script>\n</head>'))));
 
 // sitemap.xml (all pages + /wall)
 const urls = built.filter((b) => b.sitemap).map((b) => (b.path === "/" ? "/" : b.path)).concat(["/wall"]);

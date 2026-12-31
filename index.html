@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/compiled/styles.03cf3267fedc.css" />
+<link rel="stylesheet" href="/assets/compiled/styles.a63fce1d6553.css" />
 <link rel="icon" href="/assets/favicon-16.png?v=rounded-map" sizes="16x16" type="image/png" />
 <link rel="icon" href="/assets/favicon-32.png?v=rounded-map" sizes="32x32" type="image/png" />
 <link rel="icon" href="/assets/favicon-48.png?v=rounded-map" sizes="48x48" type="image/png" />
@@ -58,7 +58,7 @@
       "description": "A grassroots Bitcoin education and financial-inclusion road trip across Africa.",
       "slogan": "Driving Bitcoin across the African continent.",
       "foundingLocation": "Africa",
-      "email": "sotrglobal@gmail.com",
+      "email": "info@bitkwa.org",
       "sameAs": [
         "https://x.com/satsontheroad",
         "https://www.facebook.com/satsontheroad/",
@@ -91,7 +91,7 @@
   ]
 }
 </script>
-<script>window.SOTR_META = {"title":{"en":"Bitcoin Education Across Africa | Sats On The Road","fr":"Sats On The Road | Le Bitcoin à travers le continent africain"},"desc":{"en":"Sats On The Road is a grassroots Bitcoin road trip across Africa, onboarding people to non-custodial wallets and real merchant payments, village by village.","fr":"Sats On The Road est un périple Bitcoin de terrain à travers l'Afrique de l'Ouest : portefeuilles auto-hébergés et vrais paiements chez les commerçants, village par village."}};</script>
+<script id="pageMeta" type="application/json">{"title":{"en":"Bitcoin Education Across Africa | Sats On The Road","fr":"Sats On The Road | Le Bitcoin à travers le continent africain"},"desc":{"en":"Sats On The Road is a grassroots Bitcoin road trip across Africa, onboarding people to non-custodial wallets and real merchant payments, village by village.","fr":"Sats On The Road est un périple Bitcoin de terrain à travers l'Afrique de l'Ouest : portefeuilles auto-hébergés et vrais paiements chez les commerçants, village par village."}}</script>
 </head>
 <body data-page="home">
 
@@ -103,7 +103,7 @@
 </div>
 
 <header class="nav" data-screen-label="Nav">
-  <a href="/" class="nav__brand" id="navBrand" aria-label="Sats On The Road home">
+  <a href="/" class="nav__brand" id="navBrand">
     <img src="/assets/optimized/sotr-logo.b48e4992e8f9.webp" alt="" width="256" height="256" decoding="async" />
     <span class="nav__brand-text">
       <span class="nav__brand-line">Sats On The Road</span>
@@ -120,7 +120,7 @@
     <a href="/movement" data-nav="movement">The Movement</a>
     <a href="/contact" data-nav="contact">Contact</a>
     <a href="/join" data-nav="join" class="nav__join">Join</a>
-    <button class="nav__lang" id="langToggle" type="button" aria-label="Switch to French">FR</button>
+    <button class="nav__lang" id="langToggle" type="button" aria-label="FR — Switch to French">FR</button>
   </nav>
   <a href="/fuel" class="nav__cta" data-nav="fuel">Fuel the truck →</a>
   <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
@@ -137,7 +137,7 @@
         across the<br/>
         <span class="hero__title-stroke">African continent.</span>
       </h1>
-      <p class="hero__lede">Putting non‑custodial wallets, offline payment rails and orange‑pilled merchants on the map, village by village, market by market, kilometre by kilometre.</p>
+      <p class="hero__lede">We teach people to set up a Bitcoin wallet and help local shops accept their first payment.</p>
       <div class="hero__ctas">
         <a href="/fuel" class="btn btn--primary">
           <span>Fuel the next leg</span>
@@ -306,7 +306,7 @@
   <div class="foot__contact">
     <div class="foot__identity">
       <div class="foot__initiative">An Initiative of The Vantage54</div>
-      <a class="foot__email" href="mailto:sotrglobal@gmail.com">sotrglobal@gmail.com</a>
+      <a class="foot__email" href="mailto:info@bitkwa.org">info@bitkwa.org</a>
     </div>
     <ul class="foot__social">
         <li><a href="https://x.com/satsontheroad" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.8l-5.3-6.9L5.1 22H2l8.1-9.3L1.5 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7 3.9H5L17.7 20Z"/></svg>X</a></li>
@@ -331,26 +331,11 @@
   basic features. No tracking or advertising cookies. <a href="/privacy">Privacy Policy</a>.</p>
   <button type="button" class="consent__btn" id="consentOk">Got it</button>
 </div>
-<script>
-(function () {
-  try {
-    var K = "sotr-consent";
-    var el = document.getElementById("consent");
-    if (!el) return;
-    try { if (localStorage.getItem(K) === "1") return; } catch (e) {}
-    el.hidden = false;
-    var ok = document.getElementById("consentOk");
-    if (ok) ok.addEventListener("click", function () {
-      try { localStorage.setItem(K, "1"); } catch (e) {}
-      el.hidden = true;
-    });
-  } catch (e) {}
-})();
-</script>
+<script defer src="/assets/compiled/wall-consent.216693ba1252.js"></script>
 
-<script defer src="/assets/compiled/i18n.3afdc867a9a0.js"></script>
-<script defer src="/assets/compiled/app.879db0a78dfd.js"></script>
-<script defer src="/assets/compiled/price-ticker.2ac066c81603.js"></script>
+<script defer src="/assets/compiled/i18n.773716381a51.js"></script>
+<script defer src="/assets/compiled/app.c534615e76d8.js"></script>
+<script defer src="/assets/compiled/price-ticker.fea8d03063c3.js"></script>
 <!-- Vercel Web Analytics (privacy-friendly, cookieless) -->
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
