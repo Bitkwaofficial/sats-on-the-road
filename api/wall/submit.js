@@ -1,6 +1,6 @@
 // POST /api/wall/submit  — collect a Wall of Support signature into a moderation
 // queue (Vercel KV). Honeypot + per-IP rate limit. If the KV store isn't set up
-// yet, it falls back to Formspree so nothing is ever lost.
+// yet, it falls back to the site's shared Formspree form.
 
 const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -69,11 +69,14 @@ module.exports = async function handler(req, res) {
 
   // No KV yet — forward to Formspree so submissions still reach you.
   try {
-    await fetch(FORMSPREE, {
+    const result = await fetch(FORMSPREE, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ name, place, message: msg, type: "wall-signature" }),
     });
-  } catch (e) { /* ignore */ }
+    if (!result.ok) throw new Error("Formspree rejected the submission");
+  } catch {
+    return res.status(502).send(JSON.stringify({ error: "Could not confirm submission. Try again." }));
+  }
   return res.status(200).send(JSON.stringify({ ok: true, pending: true }));
 };
