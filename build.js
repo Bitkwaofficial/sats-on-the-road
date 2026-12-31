@@ -126,7 +126,7 @@ function jsonld(p, url) {
       "@id": ORIGIN + "/#org",
       name: "Sats On The Road",
       url: ORIGIN + "/",
-      logo: ORIGIN + "/assets/favicon-512.png?v=gold-map",
+      logo: ORIGIN + imageManifest["assets/sotr-logo.png"].src,
       image: ORIGIN + "/assets/gallery/p10.jpg",
       description: "A grassroots Bitcoin education and financial-inclusion road trip across Africa.",
       slogan: "Driving Bitcoin across the African continent.",

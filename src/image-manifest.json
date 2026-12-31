@@ -3,43 +3,43 @@
     "src": "/assets/apple-touch-icon.png",
     "width": 180,
     "height": 180,
-    "originalBytes": 25677,
-    "bytes": 25677
+    "originalBytes": 35204,
+    "bytes": 35204
   },
   "assets/favicon-16.png": {
     "src": "/assets/favicon-16.png",
     "width": 16,
     "height": 16,
-    "originalBytes": 625,
-    "bytes": 625
+    "originalBytes": 698,
+    "bytes": 698
   },
   "assets/favicon-192.png": {
     "src": "/assets/favicon-192.png",
     "width": 192,
     "height": 192,
-    "originalBytes": 28522,
-    "bytes": 28522
+    "originalBytes": 39256,
+    "bytes": 39256
   },
   "assets/favicon-32.png": {
     "src": "/assets/favicon-32.png",
     "width": 32,
     "height": 32,
-    "originalBytes": 1610,
-    "bytes": 1610
+    "originalBytes": 2088,
+    "bytes": 2088
   },
   "assets/favicon-48.png": {
     "src": "/assets/favicon-48.png",
     "width": 48,
     "height": 48,
-    "originalBytes": 2942,
-    "bytes": 2942
+    "originalBytes": 3981,
+    "bytes": 3981
   },
   "assets/favicon-512.png": {
     "src": "/assets/favicon-512.png",
     "width": 512,
     "height": 512,
-    "originalBytes": 151337,
-    "bytes": 151337
+    "originalBytes": 211695,
+    "bytes": 211695
   },
   "assets/gallery/p01-thumb.jpg": {
     "src": "/assets/optimized/p01-thumb.752c2bd52169.webp",
@@ -413,11 +413,11 @@
     "bytes": 133810
   },
   "assets/sotr-logo.png": {
-    "src": "/assets/optimized/sotr-logo.1a62dee0f06c.webp",
+    "src": "/assets/optimized/sotr-logo.b48e4992e8f9.webp",
     "width": 256,
     "height": 256,
-    "originalBytes": 46682,
-    "bytes": 29108
+    "originalBytes": 65766,
+    "bytes": 45028
   },
   "assets/sotr-qr.jpg": {
     "src": "/assets/sotr-qr.jpg",
