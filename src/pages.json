@@ -9,6 +9,24 @@
   },
   "pages": [
     {
+      "id": "learn",
+      "out": "learn.html",
+      "path": "/learn",
+      "body": "learn.html",
+      "title": {
+        "en": "Bitcoin for Beginners in Africa | Sats, Wallets & Lightning",
+        "fr": "Bitcoin pour débutants en Afrique | Sats et Lightning"
+      },
+      "desc": {
+        "en": "Learn what sats are, how a Bitcoin wallet works and how a shop can check a Lightning payment. Try a market example in naira, cedis or CFA francs.",
+        "fr": "Découvrez les sats, les portefeuilles Bitcoin et les paiements Lightning avec un exemple en nairas, en cedis ou en francs CFA."
+      },
+      "ogtitle": {
+        "en": "Bitcoin for Beginners in Africa | Sats, Wallets & Lightning",
+        "fr": "Bitcoin pour débutants en Afrique | Sats et Lightning"
+      }
+    },
+    {
       "id": "home",
       "out": "index.html",
       "path": "/",
@@ -16,7 +34,7 @@
       "title":   { "en": "Bitcoin Education Across Africa | Sats On The Road", "fr": "Sats On The Road | Le Bitcoin à travers le continent africain" },
       "ogtitle": { "en": "Sats On The Road: Driving Bitcoin across the African continent", "fr": "Sats On The Road : le Bitcoin à travers le continent africain" },
       "desc": {
-        "en": "Sats On The Road is a grassroots Bitcoin road trip across Africa, onboarding people to non-custodial wallets and real merchant payments, village by village.",
+        "en": "Learn how Bitcoin wallets and Lightning payments work. Follow our West Africa workshops, meet local merchants and invite Sats On The Road to your city.",
         "fr": "Sats On The Road est un périple Bitcoin de terrain à travers l'Afrique de l'Ouest : portefeuilles auto-hébergés et vrais paiements chez les commerçants, village par village."
       }
     },
@@ -26,10 +44,10 @@
       "path": "/mission",
       "nav": "mission",
       "sections": ["mission", "numbers"],
-      "title":   { "en": "Our Bitcoin Education Mission | Sats On The Road", "fr": "Mission, Sats On The Road" },
-      "ogtitle": { "en": "Our Bitcoin Education Mission | Sats On The Road", "fr": "Mission, Sats On The Road" },
+      "title":   { "en": "Bitcoin Education in African Markets | Sats On The Road", "fr": "Mission, Sats On The Road" },
+      "ogtitle": { "en": "Bitcoin Education in African Markets | Sats On The Road", "fr": "Mission, Sats On The Road" },
       "desc": {
-        "en": "Why we drive: putting Bitcoin self-custody, offline payment rails and orange-pilled merchants on the map across Africa, plus the numbers so far.",
+        "en": "See how market traders and local educators learn Bitcoin self-custody and Lightning payments, with results from our pilot in Benin, Togo and Burkina Faso.",
         "fr": "Pourquoi nous roulons : l'auto-conservation Bitcoin, les paiements hors ligne et les commerçants convertis à travers l'Afrique, et les chiffres à ce jour."
       }
     },
@@ -39,10 +57,10 @@
       "path": "/journey",
       "nav": "journey",
       "sections": ["journey", "approach"],
-      "title":   { "en": "West Africa Bitcoin Road Trip | Sats On The Road", "fr": "Le périple, Sats On The Road" },
-      "ogtitle": { "en": "West Africa Bitcoin Road Trip | Sats On The Road", "fr": "Le périple, Sats On The Road" },
+      "title":   { "en": "West Africa Bitcoin Road Trip from Lagos to Dakar", "fr": "Le périple, Sats On The Road" },
+      "ogtitle": { "en": "West Africa Bitcoin Road Trip from Lagos to Dakar", "fr": "Le périple, Sats On The Road" },
       "desc": {
-        "en": "14,820 km of orange road across West Africa: the route, the countries crossed, the current leg and what's next.",
+        "en": "Follow the route from Nigeria to Senegal. See where the team taught Bitcoin in Benin, Togo and Burkina Faso and which eight countries are planned next.",
         "fr": "14 820 km de route orange à travers l'Afrique de l'Ouest : l'itinéraire, les pays traversés, l'étape en cours et la suite."
       }
     },
@@ -74,10 +92,10 @@
       "sections": ["stories", "wall-quotes", "gallery", "partners"],
       "append": ["lightbox"],
       "scripts": ["wall-stories.js"],
-      "title":   { "en": "Bitcoin Community Stories & Partners | Sats On The Road", "fr": "Le mouvement, Sats On The Road" },
-      "ogtitle": { "en": "Bitcoin Community Stories & Partners | Sats On The Road", "fr": "Le mouvement, Sats On The Road" },
+      "title":   { "en": "Bitcoin in West Africa | Merchant Stories and Photos", "fr": "Le mouvement, Sats On The Road" },
+      "ogtitle": { "en": "Bitcoin in West Africa | Merchant Stories and Photos", "fr": "Le mouvement, Sats On The Road" },
       "desc": {
-        "en": "The people, photos and partners behind Sats On The Road: stories from the truck, a gallery from the road, and the coalition powering Bitcoin adoption across Africa.",
+        "en": "Meet a fabric seller in Cotonou, see photos from Togo and explore the people and partners behind Bitcoin education in West Africa.",
         "fr": "Les gens, les photos et les partenaires derrière Sats On The Road : histoires du camion, galerie de la route et la coalition qui soutient l'adoption du Bitcoin en Afrique."
       }
     },
@@ -88,10 +106,10 @@
       "nav": "fuel",
       "scripts": ["converter.js", "share.js", "geyser.js"],
       "sections": ["support"],
-      "title":   { "en": "Fuel the Truck, Sats On The Road", "fr": "Financez le camion, Sats On The Road" },
-      "ogtitle": { "en": "Fuel the Truck, Sats On The Road", "fr": "Financez le camion, Sats On The Road" },
+      "title":   { "en": "Support Bitcoin Education in Africa | Sats On The Road", "fr": "Financez le camion, Sats On The Road" },
+      "ogtitle": { "en": "Support Bitcoin Education in Africa | Sats On The Road", "fr": "Financez le camion, Sats On The Road" },
       "desc": {
-        "en": "Help fund the next Sats On The Road Africa stop. Ask about sponsorship or use the converter to see what your local currency is worth in sats.",
+        "en": "Sponsor the next outreach trip or use the sats converter to compare Bitcoin amounts in Nigerian naira, Ghanaian cedis and West African CFA francs.",
         "fr": "Soutenez la prochaine étape de Sats On The Road Africa. Contactez-nous pour un partenariat ou convertissez votre monnaie locale en sats."
       }
     },
@@ -101,10 +119,10 @@
       "path": "/contact",
       "nav": "contact",
       "sections": ["contact"],
-      "title":   { "en": "Contact, Sats On The Road", "fr": "Contact, Sats On The Road" },
-      "ogtitle": { "en": "Contact, Sats On The Road", "fr": "Contact, Sats On The Road" },
+      "title":   { "en": "Contact Sats On The Road | Workshops and Partnerships", "fr": "Contact, Sats On The Road" },
+      "ogtitle": { "en": "Contact Sats On The Road | Workshops and Partnerships", "fr": "Contact, Sats On The Road" },
       "desc": {
-        "en": "Get in touch with Sats On The Road: invite the truck to your city, partner with us, or join the crew.",
+        "en": "Invite Sats On The Road to teach Bitcoin in your community, propose a partnership or volunteer. Contact the team by email or through the enquiry form.",
         "fr": "Contactez Sats On The Road : invitez le camion dans votre ville, devenez partenaire ou rejoignez l'équipe."
       }
     },
@@ -115,10 +133,10 @@
       "nav": "join",
       "sections": ["join"],
       "scripts": ["waitlist.js"],
-      "title":   { "en": "Join the Waitlist, Sats On The Road", "fr": "Rejoindre la liste d'attente, Sats On The Road" },
-      "ogtitle": { "en": "Join the Waitlist, Sats On The Road", "fr": "Rejoindre la liste d'attente, Sats On The Road" },
+      "title":   { "en": "Join a Local Bitcoin Workshop | Sats On The Road Waitlist", "fr": "Rejoindre la liste d'attente, Sats On The Road" },
+      "ogtitle": { "en": "Join a Local Bitcoin Workshop | Sats On The Road Waitlist", "fr": "Rejoindre la liste d'attente, Sats On The Road" },
       "desc": {
-        "en": "Merchants and users, join the Sats On The Road waitlist and be first when Bitcoin payments go live in your city across Africa.",
+        "en": "Join the waitlist for Bitcoin education in your city. Register as a learner or a merchant interested in accepting Lightning payments.",
         "fr": "Commerçants et utilisateurs, rejoignez la liste d'attente Sats On The Road et soyez les premiers quand les paiements Bitcoin arrivent dans votre ville."
       }
     },

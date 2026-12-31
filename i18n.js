@@ -5,6 +5,38 @@
   // French for every phrase that differs from English. Keys are the English
   // text, normalised (single spaces, straight quotes, plain hyphens).
   const FR = {
+    // Bitcoin lessons
+    "Bitcoin for beginners": "Bitcoin pour débutants",
+    "Learn about Bitcoin wallets and Lightning payments": "Découvrir les portefeuilles Bitcoin et les paiements Lightning",
+    "Bitcoin basics": "Les bases du Bitcoin",
+    "A first lesson from the markets of West Africa.": "Une première leçon inspirée des marchés d’Afrique de l’Ouest.",
+    "At a fabric stall in Cotonou, Benin, our team paid for two metres of cloth in sats. The seller then showed three neighbours how to do it. What did they see on her phone?": "Sur un marché de Cotonou, au Bénin, notre équipe a payé deux mètres de tissu en sats. La vendeuse a ensuite montré à trois voisins comment faire. Qu’ont-ils vu sur son téléphone ?",
+    "Read the story from Cotonou": "Lire le récit de Cotonou",
+    "What is a satoshi?": "Qu’est-ce qu’un satoshi ?",
+    "A satoshi, or sat, is one hundred millionth of a bitcoin. BTC and sats are two units for the same money. A wallet can display a small amount without a long string of zeros.": "Un satoshi, ou sat, est un cent-millionième de bitcoin. BTC et sats sont deux unités de la même monnaie. Un portefeuille peut ainsi afficher un petit montant sans une longue série de zéros.",
+    "What does a Bitcoin wallet do?": "À quoi sert un portefeuille Bitcoin ?",
+    "A wallet lets you request a payment, send bitcoin and check your transaction history. With a self-custody wallet, you control the keys that authorise spending. With a custodial service, a provider controls those keys.": "Un portefeuille permet de demander un paiement, d’envoyer des bitcoins et de consulter les transactions. En garde autonome, vous contrôlez les clés qui autorisent les dépenses. Avec un service de garde, le prestataire contrôle ces clés.",
+    "A payment QR code is for the customer. A recovery phrase is private. If a wallet gives you recovery words, keep them offline and never share them with a trainer, customer or support agent.": "Le code QR de paiement est destiné au client. La phrase de récupération est privée. Si votre portefeuille fournit des mots de récupération, gardez-les hors ligne et ne les communiquez jamais à un formateur, un client ou un agent d’assistance.",
+    "How can a shop accept a Lightning payment?": "Comment un commerce peut-il accepter un paiement Lightning ?",
+    "Lightning is a payment network built on Bitcoin. Imagine a customer buying fabric at a market in Lagos. Both people have wallets that support Lightning.": "Lightning est un réseau de paiement qui utilise Bitcoin. Imaginez un achat de tissu sur un marché de Lagos. Les deux personnes ont un portefeuille compatible avec Lightning.",
+    "The seller agrees a price in naira with the customer and checks the equivalent amount in sats. The exchange rate can change.": "Le vendeur convient du prix en nairas avec le client et vérifie son équivalent en sats. Le taux de change peut varier.",
+    "The seller selects Receive, enters the amount and shows the Lightning invoice as a QR code.": "Le vendeur choisit Recevoir, saisit le montant et présente la facture Lightning sous forme de code QR.",
+    "The customer scans the code, reviews the amount and any fee, then confirms.": "Le client scanne le code, vérifie le montant et les frais éventuels, puis confirme.",
+    "The seller checks their own wallet for the completed payment and the correct amount. A screenshot on the buyer's phone is not proof of receipt.": "Le vendeur vérifie dans son propre portefeuille que le paiement est terminé et que le montant est correct. Une capture d’écran du client ne prouve pas la réception.",
+    "Try it without sending money": "Faire un essai sans envoyer d’argent",
+    "Enter 1,000 in the converter. Switch between Nigerian naira (NGN), Ghanaian cedis (GHS) and West African CFA francs (XOF). Why does the number of sats change when the number you typed stays the same?": "Saisissez 1 000 dans le convertisseur. Passez du naira nigérian (NGN) au cedi ghanéen (GHS) puis au franc CFA ouest-africain (XOF). Pourquoi le nombre de sats change-t-il alors que le nombre saisi reste identique ?",
+    "Open the sats converter": "Ouvrir le convertisseur de sats",
+    "See the answer": "Voir la réponse",
+    "Each currency has its own exchange rate against bitcoin. The number of sats in one bitcoin always stays the same.": "Chaque monnaie a son propre taux de change avec le bitcoin. Le nombre de sats dans un bitcoin reste toujours le même.",
+    "Where can I learn in person?": "Où apprendre en personne ?",
+    "Our pilot took us through Benin, Togo and Burkina Faso. Explore the planned route to Dakar, Senegal, or invite the team to your community.": "Notre tournée pilote a traversé le Bénin, le Togo et le Burkina Faso. Découvrez le parcours prévu jusqu’à Dakar, au Sénégal, ou invitez notre équipe dans votre communauté.",
+    "Follow the West Africa Bitcoin road trip": "Suivre le voyage Bitcoin en Afrique de l’Ouest",
+    "Request a Bitcoin workshop in Nigeria": "Demander un atelier Bitcoin au Nigeria",
+    "Invite the team to another country": "Inviter l’équipe dans un autre pays",
+    "Bitcoin workshops for communities and local shops across Nigeria.": "Des ateliers Bitcoin pour les communautés et les commerces du Nigeria.",
+    "How a Bitcoin wallet works": "Comprendre les portefeuilles Bitcoin",
+    "How shops accept Lightning payments": "Comment accepter les paiements Lightning en boutique",
+
     // Nigeria zone explorer and visit requests
     "Six zones.": "Six zones.",
     "One movement.": "Un mouvement.",

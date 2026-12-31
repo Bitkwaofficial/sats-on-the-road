@@ -73,6 +73,7 @@ function optimizeResources(html) {
 
 // Compact per-page header (guarantees one <h1> per subpage).
 const PAGE_HERO = {
+  learn: { label: "Bitcoin for beginners" },
   mission:  { label: "Mission",   h1: "The Mission",          sub: "Why we drive." },
   journey:  { label: "Journey",   h1: "The Journey",          sub: "Every kilometre of the route." },
   movement: { label: "The Movement", h1: "The Movement",      sub: "The people, photos and partners behind the trip." },

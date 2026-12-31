@@ -1,47 +1,5 @@
 /* Sats On The Road: interactive bits */
 
-// 1) Reveal on scroll
-const revealEls = document.querySelectorAll(
-  ".section-head, .card, .bignum, .story, .partner, .journey__map, .journey__legs, .cta__inner > *"
-);
-revealEls.forEach((el) => el.setAttribute("data-reveal", ""));
-
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }
-      }
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-  );
-  revealEls.forEach((el) => io.observe(el));
-
-  // Failsafe: never leave content hidden. Reveal anything at/above the
-  // viewport bottom (covers jump-nav to anchors, reload mid-page, fast scroll).
-  const failsafe = () => {
-    const vh = window.innerHeight;
-    revealEls.forEach((el) => {
-      if (el.classList.contains("in")) return;
-      const top = el.getBoundingClientRect().top;
-      if (top < vh) {
-        el.classList.add("in");
-        io.unobserve(el);
-      }
-    });
-  };
-  window.addEventListener("load", failsafe);
-  window.addEventListener("hashchange", () => setTimeout(failsafe, 60));
-  document.addEventListener("click", (e) => {
-    if (e.target.closest('a[href^="#"]')) setTimeout(failsafe, 60);
-  });
-} else {
-  revealEls.forEach((el) => el.classList.add("in"));
-}
-
 // 2) Count up the hero stats
 function countUp(el, target, dur = 1400) {
   const start = performance.now();

@@ -1294,27 +1294,14 @@ section[id] { scroll-margin-top: 108px; }
   .foot__links { justify-content: center; width: 100%; }
 }
 
-/* Reveal on scroll: gated so content is never permanently hidden */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity .8s ease, transform .8s ease;
-  }
-  [data-reveal].in {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Reduced motion: kill decorative loops + reveals, show everything */
+/* Reduced motion: stop decorative loops */
 @media (prefers-reduced-motion: reduce) {
   .hero__ticker-track,
   .pxticker__track,
   #route,
   .pulse-out,
   .pulse-in { animation: none !important; }
-  [data-reveal] { opacity: 1 !important; transform: none !important; }
+
 }
 
 /* ───────── See-all fold (Gallery & Partners) ───────── */
@@ -1621,3 +1608,24 @@ section[id] { scroll-margin-top: 108px; }
 #waitlistDone[hidden], #waitlistForm[hidden] { display:none; }
 
 .story__body .story__loc { color: #753900; opacity: 1; }
+
+/* Beginner lesson and reading links */
+.lesson-link, .learn-body a { color: #864509; text-decoration: underline; text-underline-offset: .2em; font-weight: 600; }
+.hero__copy .lesson-link { display: inline-block; margin: 0 0 24px; }
+.hero__copy:has(.lesson-link) .hero__lede { margin-bottom: 10px; }
+.card .lesson-link { display: inline-block; margin-top: 12px; }
+.learn-body { max-width: 740px; margin: 0 auto; padding: 8px 24px 76px; color: var(--ink-2); font-size: clamp(17px, 1.5vw, 19px); line-height: 1.65; }
+.learn-body h2 { color: var(--ink); line-height: 1.15; font-size: clamp(26px, 3vw, 36px); letter-spacing: -.025em; margin: 1.5em 0 .5em; }
+.learn-body p { margin: 0 0 .8em; }
+.learn-body :is(ol,ul) { padding-left: 1.35em; }
+.learn-body li { margin-bottom: .7em; }
+.learn-body li::marker { color: #864509; font-weight: 700; }
+.learn-body [id], #converter, #stories { scroll-margin-top: 145px; }
+.learn-units, .learn-example { background: var(--ink); color: var(--paper); padding: clamp(18px,4vw,32px); border-radius: 16px; margin: 28px 0; }
+.learn-units strong { display: block; color: var(--orange-soft); font-size: clamp(18px,4vw,32px); }
+.learn-example h2 { color: var(--paper); margin-top: 0; }
+.learn-example a { color: var(--orange-soft); }
+.learn-example summary { cursor: pointer; margin: 16px 0 8px; }
+
+.nav__links .nav__join { color: #723a00 !important; }
+.gallery .section-head__num { color: var(--orange-soft); }
