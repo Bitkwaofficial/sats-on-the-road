@@ -5,6 +5,31 @@
   // French for every phrase that differs from English. Keys are the English
   // text, normalised (single spaces, straight quotes, plain hyphens).
   const FR = {
+    "West Africa / Pilot journey": "Afrique de l’Ouest / Voyage pilote",
+    "Explore the journey": "Explorer le parcours",
+    "Cotonou, Benin": "Cotonou, Bénin",
+    "Lagos, Nigeria": "Lagos, Nigéria",
+    "West Africa, 17 Apr 2026": "Afrique de l’Ouest, 17 avr. 2026",
+    "West Africa, 18 Apr 2026": "Afrique de l’Ouest, 18 avr. 2026",
+    "West Africa, 23 Apr 2026": "Afrique de l’Ouest, 23 avr. 2026",
+    "A roadside portrait": "Un portrait au bord de la route",
+    "The orange Bitcoin symbol travels with us, from one roadside stop to the next.": "Le symbole orange de Bitcoin nous accompagne à chaque étape.",
+    "Faces of the journey": "Les visages du voyage",
+    "A portrait beside the car that carried the Sats On The Road crew across West Africa.": "Un portrait près de la voiture qui a transporté l’équipe Sats On The Road à travers l’Afrique de l’Ouest.",
+    "Between stops": "Entre deux étapes",
+    "A quiet moment beside the truck, with the names of the partners who helped get it on the road.": "Un moment de calme près du véhicule, où figurent les noms des partenaires qui ont rendu le voyage possible.",
+    "Behind the wheel": "Au volant",
+    "Our journey began in Lagos with a simple idea. Take Bitcoin lessons to the places where people live and work.": "Notre voyage a commencé à Lagos avec une idée simple. Enseigner Bitcoin là où les gens vivent et travaillent.",
+    "A night in Cotonou": "Une nuit à Cotonou",
+    "The crew stopped for a photo beneath the Amazon monument. In Cotonou, a fabric seller named Aïcha took her first Lightning payment.": "L’équipe a posé sous le monument de l’Amazone. À Cotonou, Aïcha, vendeuse de tissus, a reçu son premier paiement Lightning.",
+    "Meeting Bitcoin Togo": "Rencontre avec Bitcoin Togo",
+    "In Lomé, we met the Bitcoin Togo community before heading north to Burkina Faso.": "À Lomé, nous avons rencontré la communauté Bitcoin Togo avant de prendre la route du Burkina Faso.",
+    "On stage at Bitcoin Afrique": "Sur scène à Bitcoin Afrique",
+    "At Bitcoin Afrique, the talk turned to a second use for an old phone as a Bitcoin hardware wallet.": "À Bitcoin Afrique, nous avons parlé de la possibilité de transformer un ancien téléphone en portefeuille matériel Bitcoin.",
+    "In the audience": "Dans le public",
+    "From the road to the conference hall, the pilot journey brought us to Conférence Bitcoin Afrique in Ouagadougou.": "Après la route, place à la Conférence Bitcoin Afrique à Ouagadougou.",
+    "The final stop": "La dernière étape",
+    "The West Africa pilot ended here. The next leg starts in Ghana and heads west towards Dakar, Senegal.": "Le voyage pilote en Afrique de l’Ouest s’est terminé ici. La prochaine étape commence au Ghana et se poursuit vers Dakar, au Sénégal.",
     "West Africa": "Afrique de l’Ouest",
     "Pilot journey": "Voyage pilote",
     "April 2026": "Avril 2026",
@@ -422,6 +447,7 @@
 
   // Sentences split across inline tags: translate whole innerHTML.
   const RICH = [
+    { sel: "#rp-title", en: "On the <em>Road.</em>", fr: "Sur la <em>route.</em>" },
     {
       sel: ".hero__title",
       en: 'Driving <em>Bitcoin</em><br> across the<br> <span class="hero__title-stroke">African continent.</span>',
@@ -431,6 +457,10 @@
 
   // Attributes (placeholders, aria-labels, data-*).
   const ATTR = [
+    { sel: "#roadphotos .rp-controls button:first-child", attr: "aria-label", en: "Previous photo", fr: "Photo précédente" },
+    { sel: "#roadphotos .rp-controls button:last-child", attr: "aria-label", en: "Next photo", fr: "Photo suivante" },
+    { sel: "#roadphotos .rp-close", attr: "aria-label", en: "Close photo", fr: "Fermer la photo" },
+    { sel: "#roadphotos dialog", attr: "aria-label", en: "Photo viewer", fr: "Visionneuse" },
     { sel: ".pilot-controls button:first-of-type", attr: "aria-label", en: "Previous stop", fr: "Étape précédente" },
     { sel: ".pilot-controls button:last-of-type", attr: "aria-label", en: "Next stop", fr: "Étape suivante" },
     { sel: "#cf-name", attr: "placeholder", en: "Your name", fr: "Votre nom" },

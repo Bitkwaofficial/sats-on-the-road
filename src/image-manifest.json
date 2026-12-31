@@ -413,11 +413,11 @@
     "bytes": 133810
   },
   "assets/sotr-logo.png": {
-    "src": "/assets/optimized/sotr-logo.b48e4992e8f9.webp",
+    "src": "/assets/optimized/sotr-logo.1a62dee0f06c.webp",
     "width": 256,
     "height": 256,
-    "originalBytes": 65766,
-    "bytes": 45028
+    "originalBytes": 50695,
+    "bytes": 29108
   },
   "assets/sotr-qr.jpg": {
     "src": "/assets/sotr-qr.jpg",

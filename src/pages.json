@@ -31,6 +31,7 @@
       "out": "index.html",
       "path": "/",
       "body": "home.html",
+      "scripts": ["roadphotos.js"],
       "title":   { "en": "Bitcoin Education Across Africa | Sats On The Road", "fr": "Sats On The Road | Le Bitcoin à travers le continent africain" },
       "ogtitle": { "en": "Sats On The Road: Driving Bitcoin across the African continent", "fr": "Sats On The Road : le Bitcoin à travers le continent africain" },
       "desc": {

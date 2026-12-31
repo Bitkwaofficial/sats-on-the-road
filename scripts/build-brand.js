@@ -1,4 +1,4 @@
-// The site uses the transparent symbol. Only the icons get a rounded black tile.
+// Use the shared social avatar on pages and the close-up symbol for small favicons.
 const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
@@ -12,7 +12,7 @@ async function buildBrand() {
   if (width !== 512 || height !== 512 || (await logo.stats()).isOpaque) {
     throw Error('Expected the 512 px transparent Africa and Bitcoin symbol.');
   }
-  await logo.resize(256, 256).png({compressionLevel: 9}).toFile(path.join(root, 'assets', 'sotr-logo.png'));
+  await sharp(path.join(root, 'src', 'social-profile.png')).resize(256, 256).png({compressionLevel: 9}).toFile(path.join(root, 'assets', 'sotr-logo.png'));
 
   // The original mark spans x=44..494 and y=52..465. The 480-unit frame
   // centres its visible bounds, keeping the entire coin and island inside.

@@ -21,12 +21,12 @@ test('pages use the new icons and the same site logo for branding and organizati
   }
 });
 
-test('the site logo retains the original symbol and transparent surround', async () => {
-  const expected = await sharp(read('src/profile-logo.png')).resize(256, 256).ensureAlpha().raw().toBuffer();
+test('the site logo matches the shared social profile artwork', async () => {
+  const expected = await sharp(read('src/social-profile.png')).resize(256, 256).ensureAlpha().raw().toBuffer();
   for (const file of ['assets/sotr-logo.png', logo]) {
     const data = await sharp(read(file)).ensureAlpha().raw().toBuffer();
     assert.equal(data.length, 256 * 256 * 4);
-    assert.equal(data[128 * 4 + 3], 0, file);
+    assert.equal(data[128 * 4 + 3], 255, file);
     for (let i = 0; i < data.length; i += 4) {
       assert.equal(data[i + 3], expected[i + 3]);
       // Transparent pixels can carry different RGB values in lossless WebP.

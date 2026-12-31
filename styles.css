@@ -1572,3 +1572,6 @@ section[id] { scroll-margin-top: 108px; }
 
 .nav__links .nav__join { color: #723a00 !important; }
 .gallery .section-head__num { color: var(--orange-soft); }
+
+/* Social profile mark */
+img[src*="/sotr-logo."] { border-radius: 50%; }
